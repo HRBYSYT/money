@@ -182,6 +182,7 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
 @media (max-width:620px){.fact strong{font-size:17px}}
 @media (max-width:380px){table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:9px 6px}}
 h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
+#taxline strong,#c-lock strong,#both strong,.result strong,.saving b,.saving strong{white-space:nowrap}
 .datenote{font-size:12.5px;color:var(--ink2);margin:-6px 0 12px;min-height:1em}
 @media (max-width:620px){
   .duo,.saving{grid-template-columns:1fr}
@@ -198,12 +199,12 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 <main class="wrap">
   <div class="hero">
     <p class="kicker">投資ゼロの<wbr>人の<wbr>ための</p>
-    <h1>3分で<wbr>わかる<br>NISA と<wbr> iDeCo</h1>
-    <p>どちらも<span class="nw">「国が<wbr>用意した、</span><span class="nw">税金が<wbr>おトクに<wbr>なる<wbr>仕組み」</span>です。<br>大事なのは<wbr>この<wbr>3つだけ。</p>
+    <h1><span class="nw">3</span>分で<wbr>わかる<br>NISA と<wbr> iDeCo</h1>
+    <p>どちらも<span class="nw">「国が<wbr>用意した、</span><span class="nw">税金が<wbr>おトクに<wbr>なる<wbr>仕組み」</span>です。<br>大事なのは<wbr>この<span class="nw">3</span>つだけ。</p>
     <ul class="points">
       <li><b>税金が<wbr>おトク</b><span>NISAは<wbr>増えた<wbr>分が<wbr>非課税。<br>iDeCoは<wbr>今の<wbr>税金も<wbr>安くなる。</span></li>
       <li><b>毎月<wbr>コツコツ</b><span>少額から<wbr>OK。<wbr>自動で<wbr>積み立てるだけ。</span></li>
-      <li><b>中身は<wbr>1本</b><span>迷ったら<span class="nw">全世界株<wbr>（オルカン）</span>か<span class="nw">S&amp;P500。</span></span></li>
+      <li><b>中身は<span class="nw">1</span>本</b><span>迷ったら<span class="nw">全世界株<wbr>（オルカン）</span>か<span class="nw">S&amp;P500。</span></span></li>
     </ul>
   </div>
 
@@ -211,13 +212,13 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
     <h2><span class="num">01</span>NISA<wbr>（ニーサ）</h2>
     <p class="lead">投資で<wbr>増えた<wbr>お金に<strong>税金が<wbr>かからない</strong>口座。<wbr>いつでも<wbr>引き出せる。</p>
     <div class="facts">
-      <div class="fact"><small>1年に<wbr>入れられる<wbr>上限</small><strong>360万円</strong></div>
-      <div class="fact"><small>一生で<wbr>使える<wbr>枠</small><strong>1,800万円</strong></div>
+      <div class="fact"><small><span class="nw">1年</span>に<wbr>入れられる<wbr>上限</small><strong><span class="nw">360万円</span></strong></div>
+      <div class="fact"><small>一生で<wbr>使える<wbr>枠</small><strong><span class="nw">1,800万円</span></strong></div>
       <div class="fact"><small>非課税の<wbr>期間</small><strong>ずっと<wbr>（無期限）</strong></div>
       <div class="fact"><small>引き出し</small><strong>いつでも<wbr>OK</strong></div>
     </div>
     <ul class="simple">
-      <li>例：100万円が<wbr>150万円に<wbr>増えたら、<wbr>普通は<strong>約10万円</strong>が<wbr>税金。<wbr>NISAなら<strong>0円</strong>。</li>
+      <li>例：<span class="nw">100万円</span>が<span class="nw">150万円</span>に<wbr>増えたら、<wbr>普通は<strong><span class="nw">約10万円</span></strong>が<wbr>税金。<wbr>NISAなら<strong><span class="nw">0円</span></strong>。</li>
       <li>売ったら、<wbr>その<wbr>分の<wbr>枠は<wbr>翌年また<wbr>使える。</li>
     </ul>
   </section>
@@ -234,7 +235,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
       </div>
       <div class="box minus">
         <span class="tag">そのかわり</span>
-        <strong>年金なので、<span class="nw">原則60歳まで</span><span class="nw">引き出せない</span></strong>
+        <strong>年金なので、<span class="nw">原則<span class="nw">60歳</span>まで</span><span class="nw">引き出せない</span></strong>
         <p>途中で<wbr>「やっぱり<wbr>使いたい」は<wbr>できない。<wbr>生活費とは<wbr>別の、<wbr>老後の<wbr>ための<wbr>お金で。</p>
       </div>
     </div>
@@ -258,36 +259,36 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
         <div class="age"><label for="c-end">何歳まで<wbr>掛ける</label><select id="c-end"></select></div>
       </div>
       <div class="saving" aria-live="polite">
-        <div class="hero-num"><small>1年で<wbr>安くなる<wbr>税金</small><strong id="c-year">—</strong><span id="c-breakdown"></span></div>
+        <div class="hero-num"><small><span class="nw">1年</span>で<wbr>安くなる<wbr>税金</small><strong id="c-year">—</strong><span id="c-breakdown"></span></div>
         <div class="side">
-          <div><small id="c-total-label">60歳まで<wbr>続けると</small><b id="c-total">—</b></div>
-          <div><small>1年で<wbr>入れる<wbr>お金</small><b id="c-annual">—</b></div>
+          <div><small id="c-total-label"><span class="nw">60歳</span>まで<wbr>続けると</small><b id="c-total">—</b></div>
+          <div><small><span class="nw">1年</span>で<wbr>入れる<wbr>お金</small><b id="c-annual">—</b></div>
         </div>
       </div>
       <div class="lockline" id="c-lock"></div>
       <details>
         <summary>計算の<wbr>前提</summary>
-        <p class="note">2026年分の<wbr>税制<wbr>（給与所得控除・基礎控除）で<wbr>概算し、<wbr>毎年<wbr>同じ<wbr>年収・<wbr>同じ<wbr>掛金で<wbr>「何歳まで<wbr>掛ける」まで<wbr>続けたとして<wbr>合計しています。<wbr>65歳・70歳まで<wbr>掛けるには、<wbr>年金を<wbr>まだ<wbr>受け取っていないなどの<wbr>条件が<wbr>あります。<wbr>社会保険料は<wbr>年収<wbr>（自営業は<wbr>所得）の<wbr>15%と<wbr>仮定し、<wbr>扶養・住宅ローンなど<wbr>ほかの<wbr>控除は<wbr>ない<wbr>ものと<wbr>しています。<wbr>所得税は<wbr>復興特別所得税<wbr>（2.1%）<wbr>込み、<wbr>住民税は<wbr>所得割10%。<wbr>実際の<wbr>金額は<wbr>人に<wbr>よって<wbr>変わるので<wbr>目安と<wbr>して<wbr>使ってください。</p>
+        <p class="note"><span class="nw">2026年</span>分の<wbr>税制<wbr>（給与所得控除・基礎控除）で<wbr>概算し、<wbr>毎年<wbr>同じ<wbr>年収・<wbr>同じ<wbr>掛金で<wbr>「何歳まで<wbr>掛ける」まで<wbr>続けたとして<wbr>合計しています。<span class="nw">65歳</span>・<span class="nw">70歳</span>まで<wbr>掛けるには、<wbr>年金を<wbr>まだ<wbr>受け取っていないなどの<wbr>条件が<wbr>あります。<wbr>社会保険料は<wbr>年収<wbr>（自営業は<wbr>所得）の<span class="nw">15%</span>と<wbr>仮定し、<wbr>扶養・住宅ローンなど<wbr>ほかの<wbr>控除は<wbr>ない<wbr>ものと<wbr>しています。<wbr>所得税は<wbr>復興特別所得税<wbr>（<span class="nw">2.1%</span>）<wbr>込み、<wbr>住民税は<wbr>所得割<span class="nw">10%</span>。<wbr>実際の<wbr>金額は<wbr>人に<wbr>よって<wbr>変わるので<wbr>目安と<wbr>して<wbr>使ってください。</p>
       </details>
     </div>
 
-    <h3 style="margin:28px 0 8px;font-size:17px;color:var(--ink)">掛金の<wbr>上限<span class="nw">（月額・2026年12月<wbr>分から）</span></h3>
+    <h3 style="margin:28px 0 8px;font-size:17px;color:var(--ink)">掛金の<wbr>上限<span class="nw">（月額・<span class="nw">2026年</span><span class="nw">12月</span><wbr>分から）</span></h3>
     <table class="cmp limits">
       <thead><tr><th>働き方</th><th>上限</th></tr></thead>
       <tbody>
-        <tr><td><span class="nw">自営業・</span><span class="nw">フリーランス</span><small>国民年金基金・付加保険料と<wbr>合わせて</small></td><td>7.5万円</td></tr>
-        <tr><td>会社員<span class="nw">（企業年金なし）</span></td><td>6.2万円</td></tr>
-        <tr><td>会社員<span class="nw">（企業年金あり）</span><small>企業型DC・DBなど<wbr>会社の<wbr>掛金を<wbr>引いた<wbr>残り</small></td><td>6.2万円<small>− 会社の<wbr>掛金</small></td></tr>
-        <tr><td>公務員<small>共済の<wbr>掛金相当額を<wbr>引いた<wbr>残り<wbr>（所属先で<wbr>確認）</small></td><td>6.2万円<small>− 共済の<wbr>分</small></td></tr>
-        <tr><td>専業主婦・主夫</td><td>2.3万円</td></tr>
+        <tr><td><span class="nw">自営業・</span><span class="nw">フリーランス</span><small>国民年金基金・付加保険料と<wbr>合わせて</small></td><td><span class="nw">7.5万円</span></td></tr>
+        <tr><td>会社員<span class="nw">（企業年金なし）</span></td><td><span class="nw">6.2万円</span></td></tr>
+        <tr><td>会社員<span class="nw">（企業年金あり）</span><small>企業型DC・DBなど<wbr>会社の<wbr>掛金を<wbr>引いた<wbr>残り</small></td><td><span class="nw">6.2万円</span><small>− 会社の<wbr>掛金</small></td></tr>
+        <tr><td>公務員<small>共済の<wbr>掛金相当額を<wbr>引いた<wbr>残り<wbr>（所属先で<wbr>確認）</small></td><td><span class="nw">6.2万円</span><small>− 共済の<wbr>分</small></td></tr>
+        <tr><td>専業主婦・主夫</td><td><span class="nw">2.3万円</span></td></tr>
       </tbody>
     </table>
     <ul class="simple" style="margin-top:12px">
-      <li>掛金は<wbr>月5,000円から、<wbr>1,000円単位で<wbr>決められる。</li>
-      <li>掛けられるのは<strong>最長70歳に<wbr>なるまで</strong>（2026年12月から。<wbr>65歳以降などは<wbr>「年金を<wbr>まだ<wbr>受け取っていない」などの<wbr>条件あり）。</li>
-      <li>口座の<wbr>管理手数料が<wbr>毎月かかる<wbr>（月171円〜）。</li>
+      <li>掛金は<wbr>月<span class="nw">5,000円</span>から、<span class="nw">1,000円</span>単位で<wbr>決められる。</li>
+      <li>掛けられるのは<strong>最長<span class="nw">70歳</span>に<wbr>なるまで</strong>（<span class="nw">2026年</span><span class="nw">12月</span>から。<span class="nw">65歳</span>以降などは<wbr>「年金を<wbr>まだ<wbr>受け取っていない」などの<wbr>条件あり）。</li>
+      <li>口座の<wbr>管理手数料が<wbr>毎月かかる<wbr>（月<span class="nw">171円</span>〜）。</li>
     </ul>
-    <p class="note">※ 引き上げは<wbr>2026年12月分の<wbr>掛金<wbr>（2027年1月の<wbr>引き落とし）から。<wbr>正確な<wbr>上限は<wbr>国民年金基金連合会や<wbr>加入先の<wbr>金融機関で<wbr>確認してください。</p>
+    <p class="note">※ 引き上げは<span class="nw">2026年</span><span class="nw">12月</span>分の<wbr>掛金<wbr>（<span class="nw">2027年</span><span class="nw">1月</span>の<wbr>引き落とし）から。<wbr>正確な<wbr>上限は<wbr>国民年金基金連合会や<wbr>加入先の<wbr>金融機関で<wbr>確認してください。</p>
   </section>
 
   <section id="compare">
@@ -297,10 +298,10 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
       <thead><tr><th></th><th>NISA</th><th>iDeCo</th></tr></thead>
       <tbody>
         <tr><th>入れた<wbr>時の<wbr>節税</th><td>なし</td><td><strong>あり</strong><br><small>（全額<span class="nw">所得控除）</span></small></td></tr>
-        <tr><th>増えた<wbr>分の<wbr>税金</th><td>0円</td><td>0円</td></tr>
+        <tr><th>増えた<wbr>分の<wbr>税金</th><td><span class="nw">0円</span></td><td><span class="nw">0円</span></td></tr>
         <tr><th>受け取る<wbr>時</th><td>税金なし</td><td>控除あり<br><small class="nw">（超えると<wbr>課税）</small></td></tr>
-        <tr><th>引き出し</th><td>いつでも</td><td>原則60歳から</td></tr>
-        <tr><th>月の<wbr>上限</th><td>30万円<br><small class="nw">（年360万）</small></td><td><span class="nw">2.3万〜7.5万円</span></td></tr>
+        <tr><th>引き出し</th><td>いつでも</td><td>原則<span class="nw">60歳</span>から</td></tr>
+        <tr><th>月の<wbr>上限</th><td><span class="nw">30万円</span><br><small class="nw">（年<span class="nw">360万</span>）</small></td><td><span class="nw"><span class="nw">2.3万</span>〜<span class="nw">7.5万円</span></span></td></tr>
       </tbody>
     </table>
   </section>
@@ -347,10 +348,10 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 
       <details>
         <summary>計算方法と<wbr>データ</summary>
-        <p class="note">ファンドが<wbr>できてから<wbr>（S&amp;P500は<wbr>2018年7月、<wbr>オルカンは<wbr>2018年10月）は、<wbr>eMAXIS Slim 米国株式<wbr>（S&amp;P500）<wbr>／ eMAXIS Slim 全世界株式<wbr>（オール・カントリー）の<wbr>「基準価額<wbr>（分配金再投資）」を<wbr>三菱UFJアセットマネジメントの<wbr>公表データから<wbr>使用。<wbr>それより<wbr>前は<wbr>指数から<wbr>推計しています<wbr>（S&amp;P500：配当込みの<wbr>S&amp;P500指数〔Shiller氏の<wbr>月次データ〕、<wbr>オルカン：MSCI ACWI 配当込み指数〔MSCI公表〕を、<wbr>ドル円の<wbr>月平均レートで<wbr>円に<wbr>換算し、<wbr>ファンド設定時の<wbr>基準価額に<wbr>つなげた<wbr>もの）。<wbr>推計期間は<wbr>信託報酬を<wbr>引いていません。<wbr>毎月<wbr>その<wbr>月の<wbr>基準価額で<wbr>決めた<wbr>金額を<wbr>買い、<span id="asof"></span>の<wbr>基準価額で<wbr>評価。<wbr>手数料・税金は<wbr>考慮していません。</p>
+        <p class="note">ファンドが<wbr>できてから<wbr>（<span class="nw">S&amp;P500</span>は<span class="nw">2018年</span><span class="nw">7月</span>、<wbr>オルカンは<span class="nw">2018年</span><span class="nw">10月</span>）は、<wbr>eMAXIS Slim 米国株式<wbr>（<span class="nw">S&amp;P500</span>）<wbr>／ eMAXIS Slim 全世界株式<wbr>（オール・カントリー）の<wbr>「基準価額<wbr>（分配金再投資）」を<wbr>三菱UFJアセットマネジメントの<wbr>公表データから<wbr>使用。<wbr>それより<wbr>前は<wbr>指数から<wbr>推計しています<wbr>（<span class="nw">S&amp;P500</span>：配当込みの<wbr><span class="nw">S&amp;P500</span>指数〔Shiller氏の<wbr>月次データ〕、<wbr>オルカン：MSCI ACWI 配当込み指数〔MSCI公表〕を、<wbr>ドル円の<wbr>月平均レートで<wbr>円に<wbr>換算し、<wbr>ファンド設定時の<wbr>基準価額に<wbr>つなげた<wbr>もの）。<wbr>推計期間は<wbr>信託報酬を<wbr>引いていません。<wbr>毎月<wbr>その<wbr>月の<wbr>基準価額で<wbr>決めた<wbr>金額を<wbr>買い、<span id="asof"></span>の<wbr>基準価額で<wbr>評価。<wbr>手数料・税金は<wbr>考慮していません。</p>
       </details>
     </div>
-    <div class="warn">⚠ 過去の<wbr>成績は<wbr>将来を<wbr>約束しません。<wbr>2000年代はじめ<wbr>（ITバブル崩壊）<wbr>や<wbr>2008年<wbr>（リーマン・ショック）のように、<wbr>何年も<wbr>元本割れが<wbr>続いた<wbr>時期も<wbr>あります。<wbr>グラフで<wbr>確認できます。</div>
+    <div class="warn">⚠ 過去の<wbr>成績は<wbr>将来を<wbr>約束しません。<span class="nw">2000年</span>代はじめ<wbr>（ITバブル崩壊）<wbr>や<span class="nw">2008年</span><wbr>（リーマン・ショック）のように、<wbr>何年も<wbr>元本割れが<wbr>続いた<wbr>時期も<wbr>あります。<wbr>グラフで<wbr>確認できます。</div>
   </section>
 
   <section id="long">
@@ -358,23 +359,23 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
     <p class="lead">NISAも<wbr>iDeCoも<strong>「長く<wbr>続けてこそ」</strong>の<wbr>仕組み。<wbr>税金が<wbr>かからない<wbr>分は<wbr>「増えた<wbr>分」なので、<wbr>長く<wbr>持って<wbr>大きく<wbr>増やすほど<wbr>おトクに<wbr>なる。</p>
     <div class="card">
       <h3 class="cardtitle"><span class="nw">持ち続けた<wbr>年数ごとの</span><span class="nw">「マイナスで<wbr>終わった<wbr>確率」</span></h3>
-      <p class="sub">アメリカ株<wbr>（S&amp;P500・<wbr>配当込み）、<wbr>1871年〜2026年の<wbr>毎月を<wbr>始まりに<wbr>して<wbr>計算</p>
+      <p class="sub">アメリカ株<wbr>（<span class="nw">S&amp;P500</span>・<wbr>配当込み）、<span class="nw">1871年</span>〜<span class="nw">2026年</span>の<wbr>毎月を<wbr>始まりに<wbr>して<wbr>計算</p>
       <div class="bars" role="img" aria-label="保有年数別のマイナス確率：1年27%、3年15%、5年10%、10年3%、15年0.1%、20年0%">
-        <div class="bar"><span class="bl">1年</span><span class="bt"><i style="width:100%"></i></span><b>27%</b></div>
-        <div class="bar"><span class="bl">3年</span><span class="bt"><i style="width:55.5%"></i></span><b>15%</b></div>
-        <div class="bar"><span class="bl">5年</span><span class="bt"><i style="width:37.5%"></i></span><b>10%</b></div>
-        <div class="bar"><span class="bl">10年</span><span class="bt"><i style="width:10.7%"></i></span><b>3%</b></div>
-        <div class="bar"><span class="bl">15年</span><span class="bt"><i style="width:1%"></i></span><b>0.1%</b></div>
-        <div class="bar zero"><span class="bl">20年</span><span class="bt"></span><b>0%</b></div>
+        <div class="bar"><span class="bl"><span class="nw">1年</span></span><span class="bt"><i style="width:100%"></i></span><b>27%</b></div>
+        <div class="bar"><span class="bl"><span class="nw">3年</span></span><span class="bt"><i style="width:55.5%"></i></span><b>15%</b></div>
+        <div class="bar"><span class="bl"><span class="nw">5年</span></span><span class="bt"><i style="width:37.5%"></i></span><b>10%</b></div>
+        <div class="bar"><span class="bl"><span class="nw">10年</span></span><span class="bt"><i style="width:10.7%"></i></span><b>3%</b></div>
+        <div class="bar"><span class="bl"><span class="nw">15年</span></span><span class="bt"><i style="width:1%"></i></span><b>0.1%</b></div>
+        <div class="bar zero"><span class="bl"><span class="nw">20年</span></span><span class="bt"></span><b>0%</b></div>
       </div>
-      <p class="punch">1年だけなら<strong>4回に<wbr>1回は<wbr>マイナス</strong>。<wbr>でも<strong>20年<wbr>持った<wbr>人は、<wbr>いつ始めても<wbr>全員<wbr>プラス</strong>でした。</p>
+      <p class="punch"><span class="nw">1年</span>だけなら<strong><span class="nw">4</span>回に<span class="nw">1</span>回は<wbr>マイナス</strong>。<wbr>でも<strong><span class="nw">20年</span><wbr>持った<wbr>人は、<wbr>いつ始めても<wbr>全員<wbr>プラス</strong>でした。</p>
       <div class="facts" style="margin:14px 0 0">
-        <div class="fact"><small>オルカン<wbr>（円・2000年〜）</small><strong><span class="nw">12年以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
-        <div class="fact"><small>S&amp;P500<wbr>（円・2000年〜）</small><strong><span class="nw">13年以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
+        <div class="fact"><small>オルカン<wbr>（円・<span class="nw">2000年</span>〜）</small><strong><span class="nw"><span class="nw">12年</span>以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
+        <div class="fact"><small><span class="nw">S&amp;P500</span><wbr>（円・<span class="nw">2000年</span>〜）</small><strong><span class="nw"><span class="nw">13年</span>以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
       </div>
       <details>
         <summary>計算の<wbr>方法</summary>
-        <p class="note">ある<wbr>月に<wbr>まとめて<wbr>買い、<wbr>決めた<wbr>年数<wbr>そのまま<wbr>持った<wbr>場合の<wbr>損益を、<wbr>始まりの<wbr>月を<wbr>1か<wbr>月ずつずらして<wbr>すべて<wbr>計算し、<wbr>マイナスだった<wbr>割合を<wbr>出しています<wbr>（アメリカ株は<wbr>Robert Shiller氏の<wbr>公開データ、<wbr>ドル建て・配当込み）。<wbr>オルカン・S&amp;P500<wbr>（円）は<wbr>上の<wbr>シミュレーションと<wbr>同じ<wbr>データ<wbr>（2000年〜）で<wbr>計算しており、<wbr>まとめて<wbr>買っても<wbr>毎月<wbr>積み立てても<wbr>同じ<wbr>結果でした。<wbr>データは<wbr>2026年までで、<wbr>円建ての<wbr>期間は<wbr>約26年分と<wbr>短めです。<wbr>過去の<wbr>結果であり、<wbr>将来も<wbr>同じに<wbr>なるとは<wbr>限りません。</p>
+        <p class="note">ある<wbr>月に<wbr>まとめて<wbr>買い、<wbr>決めた<wbr>年数<wbr>そのまま<wbr>持った<wbr>場合の<wbr>損益を、<wbr>始まりの<wbr>月を<span class="nw">1</span>か<wbr>月ずつずらして<wbr>すべて<wbr>計算し、<wbr>マイナスだった<wbr>割合を<wbr>出しています<wbr>（アメリカ株は<wbr>Robert Shiller氏の<wbr>公開データ、<wbr>ドル建て・配当込み）。<wbr>オルカン・<span class="nw">S&amp;P500</span><wbr>（円）は<wbr>上の<wbr>シミュレーションと<wbr>同じ<wbr>データ<wbr>（<span class="nw">2000年</span>〜）で<wbr>計算しており、<wbr>まとめて<wbr>買っても<wbr>毎月<wbr>積み立てても<wbr>同じ<wbr>結果でした。<wbr>データは<span class="nw">2026年</span>までで、<wbr>円建ての<wbr>期間は<span class="nw">約26年</span>分と<wbr>短めです。<wbr>過去の<wbr>結果であり、<wbr>将来も<wbr>同じに<wbr>なるとは<wbr>限りません。</p>
       </details>
     </div>
   </section>
@@ -385,47 +386,47 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 
     <div class="card">
       <h3 class="cardtitle">🍎 りんごで<wbr>考えてみる</h3>
-      <p class="sub">毎月<wbr>1,000円ぶん、<wbr>りんごを<wbr>買い続けるとします。</p>
+      <p class="sub">毎月<span class="nw">1,000円</span>ぶん、<wbr>りんごを<wbr>買い続けるとします。</p>
       <div class="apples">
-        <div class="ap"><small>ふだん</small><span class="price">1個 100円</span><span class="got">1,000円で <b>10個</b></span></div>
-        <div class="ap down"><small>暴落！</small><span class="price">1個 50円</span><span class="got">1,000円で <b>20個</b></span><em>同じ<wbr>お金で<wbr>2倍買える</em></div>
-        <div class="ap up"><small>値段が<wbr>戻ると</small><span class="price">1個 100円</span><span class="got">暴落中の<wbr>20個が <b>2,000円</b></span></div>
+        <div class="ap"><small>ふだん</small><span class="price"><span class="nw">1個</span> <span class="nw">100円</span></span><span class="got"><span class="nw">1,000円</span>で <b><span class="nw">10個</span></b></span></div>
+        <div class="ap down"><small>暴落！</small><span class="price"><span class="nw">1個</span> <span class="nw">50円</span></span><span class="got"><span class="nw">1,000円</span>で <b><span class="nw">20個</span></b></span><em>同じ<wbr>お金で<span class="nw">2倍</span>買える</em></div>
+        <div class="ap up"><small>値段が<wbr>戻ると</small><span class="price"><span class="nw">1個</span> <span class="nw">100円</span></span><span class="got">暴落中の<span class="nw">20個</span>が <b><span class="nw">2,000円</span></b></span></div>
       </div>
-      <p class="punch">暴落は<wbr>「安売りセール」。<wbr>積立を<wbr>続けていれば、<wbr>安い<wbr>ときに<wbr>たくさん<wbr>買えるので、<strong>値段が<wbr>戻った<wbr>ときに<wbr>大きく<wbr>増える</strong>。<br>逆に<wbr>暴落中に<wbr>売ると、<wbr>50円で<wbr>手放して<wbr>損が<wbr>確定してしまう。</p>
+      <p class="punch">暴落は<wbr>「安売りセール」。<wbr>積立を<wbr>続けていれば、<wbr>安い<wbr>ときに<wbr>たくさん<wbr>買えるので、<strong>値段が<wbr>戻った<wbr>ときに<wbr>大きく<wbr>増える</strong>。<br>逆に<wbr>暴落中に<wbr>売ると、<span class="nw">50円</span>で<wbr>手放して<wbr>損が<wbr>確定してしまう。</p>
     </div>
 
     <h3 class="sechead">実際の<wbr>暴落では？<span class="nw">（円建て）</span></h3>
     <table class="cmp">
       <thead><tr><th>暴落</th><th>下落</th><th>回復まで</th></tr></thead>
       <tbody>
-        <tr><td><span class="nw">リーマン・ショック</span><span class="nw">（2008年）</span></td><td><span class="nw">オルカン −64%</span><br><span class="nw">S&amp;P500 −58%</span></td><td><span class="nw">約4〜5年</span></td></tr>
-        <tr><td><span class="nw">コロナ・ショック</span><span class="nw">（2020年）</span></td><td><span class="nw">約 −20%</span></td><td><span class="nw">約5か<wbr>月</span></td></tr>
-        <tr><td><span class="nw">トランプ関税</span><span class="nw">ショック</span><span class="nw">（2025年）</span></td><td><span class="nw">−11〜15%</span></td><td><span class="nw">約3か<wbr>月</span></td></tr>
+        <tr><td><span class="nw">リーマン・ショック</span><span class="nw">（<span class="nw">2008年</span>）</span></td><td><span class="nw">オルカン <span class="nw">−64%</span></span><br><span class="nw">S&amp;P500 −58%</span></td><td><span class="nw"><span class="nw">約4</span>〜<span class="nw">5年</span></span></td></tr>
+        <tr><td><span class="nw">コロナ・ショック</span><span class="nw">（<span class="nw">2020年</span>）</span></td><td><span class="nw">約 <span class="nw">−20%</span></span></td><td><span class="nw"><span class="nw">約5</span>か<wbr>月</span></td></tr>
+        <tr><td><span class="nw">トランプ関税</span><span class="nw">ショック</span><span class="nw">（<span class="nw">2025年</span>）</span></td><td><span class="nw">−11〜15%</span></td><td><span class="nw"><span class="nw">約3</span>か<wbr>月</span></td></tr>
       </tbody>
     </table>
     <p class="note" style="margin:6px 0 0">回復まで<wbr>＝いちばん下がった<wbr>月から、<wbr>暴落前の<wbr>値段に<wbr>戻るまで。</p>
 
     <div class="verdict" style="margin-top:14px">
-      <b><span class="nw">リーマン・ショック直前</span><span class="nw">（2007年10月）から</span><span class="nw">毎月<wbr>3万円を<wbr>積み立てた<wbr>人は？</span></b><br>
-      一時は<wbr> −40%前後まで<wbr>下がった<wbr>ものの、<wbr>そのまま<wbr>積立を<wbr>続けていれば<strong>2012年には<wbr>プラスに</strong>。<wbr>
-      2026年11月末時点<wbr>（元本690万円）で、<wbr>オルカンは<strong>約3,247万円</strong>、<wbr>S&amp;P500は<strong>約4,729万円</strong>に<wbr>なっています。<wbr>暴落中に<wbr>安く<wbr>買えた<wbr>分が、<wbr>あとで<wbr>大きく<wbr>効きました。
+      <b><span class="nw">リーマン・ショック直前</span><span class="nw">（<span class="nw">2007年</span><span class="nw">10月</span>）から</span><span class="nw">毎月<span class="nw">3万円</span>を<wbr>積み立てた<wbr>人は？</span></b><br>
+      一時は<wbr> <span class="nw">−40%</span>前後まで<wbr>下がった<wbr>ものの、<wbr>そのまま<wbr>積立を<wbr>続けていれば<strong><span class="nw">2012年</span>には<wbr>プラスに</strong>。<wbr>
+      <span class="nw">2026年</span><span class="nw">11月</span>末時点では、<wbr>元本<span class="nw">690万円</span>が、<wbr>オルカンで<strong><span class="nw">約3,247万円</span></strong>、<wbr><span class="nw">S&amp;P500</span>で<strong><span class="nw">約4,729万円</span></strong>に<wbr>なっています。<wbr>暴落中に<wbr>安く<wbr>買えた<wbr>分が、<wbr>あとで<wbr>大きく<wbr>効きました。
     </div>
 
     <ul class="simple" style="margin-top:14px">
       <li><strong>売らない</strong>：下がっている<wbr>時に<wbr>売ると、<wbr>損が<wbr>確定する。</li>
       <li><strong>積立を<wbr>止めない</strong>：安く<wbr>多く<wbr>買える<wbr>チャンスを<wbr>逃さない。</li>
-      <li><strong>見すぎない</strong>：毎日<wbr>チェックすると<wbr>不安に<wbr>なる。<wbr>アプリは<wbr>月1回で<wbr>十分。</li>
+      <li><strong>見すぎない</strong>：毎日<wbr>チェックすると<wbr>不安に<wbr>なる。<wbr>アプリは<wbr>月<span class="nw">1</span>回で<wbr>十分。</li>
     </ul>
-    <p class="note">※ 月末の<wbr>値で<wbr>計算。<wbr>2008〜2009年の<wbr>数字は<wbr>指数からの<wbr>推計です<wbr>（上の<wbr>シミュレーションと<wbr>同じ<wbr>データ）。<wbr>過去に<wbr>回復したからと<wbr>いって、<wbr>将来も<wbr>必ず回復するとは<wbr>限りません。<wbr>生活費や<wbr>近いうちに<wbr>使う<wbr>お金は<wbr>投資に<wbr>回さないのが<wbr>前提です。</p>
+    <p class="note">※ 月末の<wbr>値で<wbr>計算。<span class="nw">2008</span>〜<span class="nw">2009年</span>の<wbr>数字は<wbr>指数からの<wbr>推計です<wbr>（上の<wbr>シミュレーションと<wbr>同じ<wbr>データ）。<wbr>過去に<wbr>回復したからと<wbr>いって、<wbr>将来も<wbr>必ず回復するとは<wbr>限りません。<wbr>生活費や<wbr>近いうちに<wbr>使う<wbr>お金は<wbr>投資に<wbr>回さないのが<wbr>前提です。</p>
   </section>
 
   <section id="what">
-    <h2><span class="num">07</span>オルカン vs S&amp;P500</h2>
-    <p class="lead">どちらも<wbr>「たくさんの<wbr>会社に<wbr>まとめて<wbr>投資する」商品。<wbr>手数料は<wbr>どちらも<wbr>年0.1%未満。</p>
+    <h2><span class="num">07</span>オルカン vs <span class="nw">S&amp;P500</span></h2>
+    <p class="lead">どちらも<wbr>「たくさんの<wbr>会社に<wbr>まとめて<wbr>投資する」商品。<wbr>手数料は<wbr>どちらも<wbr>年<span class="nw">0.1%</span>未満。</p>
     <table class="cmp">
       <thead><tr><th></th><th>オルカン</th><th>S&amp;P500</th></tr></thead>
       <tbody>
-        <tr><th>中身</th><td>世界中の<span class="nw">約3,000社</span></td><td>アメリカの<span class="nw">大企業500社</span></td></tr>
+        <tr><th>中身</th><td>世界中の<span class="nw"><span class="nw">約3,000社</span></span></td><td>アメリカの<span class="nw">大企業<span class="nw">500社</span></span></td></tr>
         <tr><th>特徴</th><td>国の<wbr>偏りが<wbr>少なく<span class="nw">安定寄り</span></td><td>過去の<wbr>伸びは<wbr>大きいが<span class="nw">アメリカ頼み</span></td></tr>
         <tr><th>一言で</th><td>迷ったら<wbr>これ</td><td>アメリカを<wbr>信じるなら</td></tr>
       </tbody>
@@ -436,7 +437,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
     <h2><span class="num">08</span>始め方</h2>
     <ol class="steps">
       <li><b>ネット証券で<wbr>口座を<wbr>つくる</b><span>SBI証券・楽天証券など。<br>NISAは<wbr>申し込み時に<wbr>「NISA口座も<wbr>開く」に<wbr>チェック。<br>iDeCoは<wbr>同じ<wbr>証券会社で<wbr>別に<wbr>申し込む。</span></li>
-      <li><b>つみたて<wbr>設定を<wbr>する</b><span>オルカンか<wbr>S&amp;P500を<wbr>選び、<wbr>毎月の<wbr>金額を<wbr>入れる。</span></li>
+      <li><b>つみたて<wbr>設定を<wbr>する</b><span>オルカンか<wbr><span class="nw">S&amp;P500</span>を<wbr>選び、<wbr>毎月の<wbr>金額を<wbr>入れる。</span></li>
       <li><b>あとは<wbr>放置</b><span>下がっても<wbr>売らない。<wbr>毎日<wbr>チェックしない。<br><a href="#crash">暴落が<wbr>来ても<wbr>焦らない</a>。<wbr>これが<wbr>一番<wbr>大事。</span></li>
     </ol>
   </section>
@@ -444,7 +445,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 
 <footer><div class="wrap">
   本ページは<wbr>一般的な<wbr>情報提供を<wbr>目的とした<wbr>もので、<wbr>特定の<wbr>金融商品の<wbr>購入を<wbr>すすめる<wbr>ものではありません。<wbr>制度の<wbr>内容は<wbr>変わる<wbr>ことがあります。<wbr>投資の<wbr>判断は<wbr>ご自身で<wbr>お願いします。<br>
-  データ出典：三菱UFJアセットマネジメント<wbr>（基準価額）、<wbr>MSCI<wbr>（MSCI ACWI指数）、<wbr>Robert Shiller氏の<wbr>公開データ<wbr>（S&amp;P500）、<wbr>FRED<wbr>（ドル円）。<br><br><a href="/">お金の<wbr>超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
+  データ出典：三菱UFJアセットマネジメント<wbr>（基準価額）、<wbr>MSCI<wbr>（MSCI ACWI指数）、<wbr>Robert Shiller氏の<wbr>公開データ<wbr>（<span class="nw">S&amp;P500</span>）、<wbr>FRED<wbr>（ドル円）。<br><br><a href="/">お金の<wbr>超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
 </div></footer>
 
 <script>
@@ -493,7 +494,9 @@ function taxes(gross, work, ideco){
 const cWork = document.getElementById("c-work"), cIncome = document.getElementById("c-income"),
       cPay = document.getElementById("c-pay"), cAge = document.getElementById("c-age");
 const incomes = []; for (let v=200; v<=1000; v+=50) incomes.push(v); for (let v=1100; v<=1500; v+=100) incomes.push(v);
-fill(cIncome, incomes.map(v=>[v*1e4, v.toLocaleString("ja-JP")+"万円"]), 5000000);
+const incomeOpts = incomes.map(v=>[v*1e4, v.toLocaleString("ja-JP")+"万円"]);
+let savedIncome = 5000000;
+fill(cIncome, incomeOpts, savedIncome);
 const ages = []; for (let a=20; a<=69; a++) ages.push([a, a+"歳"]);
 fill(cAge, ages, 30);
 const cEnd = document.getElementById("c-end");
@@ -511,7 +514,12 @@ function fillPays(){
   cPay.value = list.includes(cur) ? cur : list.filter(p=>p<=cur).pop() || list[0];
 }
 function calcIdeco(){
-  const work = cWork.value, gross = +cIncome.value, pay = +cPay.value, age = +cAge.value;
+  if (cWork.value==="home") {
+    if (cIncome.value !== "") { savedIncome = +cIncome.value; fill(cIncome, [["", "—"]], ""); }
+  } else if (cIncome.value === "") {
+    fill(cIncome, incomeOpts, savedIncome);
+  }
+  const work = cWork.value, gross = +cIncome.value || 0, pay = +cPay.value, age = +cAge.value;
   document.getElementById("c-income-label").textContent = work==="self" ? "所得（売上−経費）" : "年収";
   cIncome.disabled = work==="home";
   const end = +cEnd.value, annual = pay*12, years = end - age;
