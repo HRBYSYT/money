@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://money.hrby.jp.net/nisa/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HRBY Tools">
+<meta property="og:title" content="3分でわかる NISA と iDeCo">
+<meta property="og:description" content="大事なことだけ短く。オルカン・S&amp;P500の実データで「いつから毎月いくらなら今いくら？」も試せます。">
+<meta property="og:url" content="https://money.hrby.jp.net/nisa/">
+<meta property="og:locale" content="ja_JP">
+<title>3分でわかる NISA と iDeCo｜HRBY Tools</title>
+<meta name="description" content="NISAとiDeCoを知らない人向けに、大事なことだけを短くまとめました。オルカン・S&P500の実際の基準価額で「いつから毎月いくら積み立てたら今いくら？」も試せます。">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0b0d; --card:#141417; --card2:#1b1b1f; --ink:#f2f2f5; --ink2:#8d8d96; --body:#c4c4cc;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+  --accent:#0a84ff; --accent-soft:rgba(10,132,255,.14); --principal:#8d8d96; --good:#30d158;
+  --grid:rgba(255,255,255,.06); --warn-bg:rgba(255,159,10,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",system-ui,sans-serif;
+  line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
+body{color:var(--body)}
+h1,h2,strong,b,.fact strong,.result strong,table.cmp td,.steps b{color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.top{padding:max(16px,env(safe-area-inset-top)) 0 0}
+header.top .wrap{padding-bottom:16px;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none;color:var(--ink)}
+.logo img{width:28px;height:28px;border-radius:7px}
+nav a{color:var(--ink2);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px}
+nav a:hover{color:var(--ink);background:var(--card2)}
+.hero{padding:56px 0 28px}
+.hero .kicker{color:var(--accent);font-weight:700;font-size:14px;margin:0 0 6px}
+.hero h1{font-size:clamp(28px,6vw,42px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+.hero p{color:var(--ink2);margin:0}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.points li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.points b{display:block;font-size:22px;color:var(--accent);line-height:1.3}
+.points span{font-size:14px;color:var(--ink2)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+h2{font-size:24px;margin:0 0 6px;line-height:1.4}
+h2 .num{color:var(--accent);margin-right:8px}
+.lead{color:var(--ink2);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact small{display:block;color:var(--ink2);font-size:13px}
+.fact strong{font-size:20px}
+ul.simple{margin:0;padding-left:1.2em}
+ul.simple li{margin:4px 0}
+.note{font-size:13px;color:var(--ink2)}
+.warn{background:var(--warn-bg);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:14px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--accent-soft);font-size:14px}
+table.cmp tbody th{color:var(--ink2);font-weight:600;font-size:14px;white-space:nowrap}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
+.verdict{margin-top:16px;padding:16px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+
+/* simulator */
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.controls label{font-size:13px;color:var(--ink2);display:block;margin-bottom:4px}
+.controls select,.controls input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:14px;padding:10px 4px;border:0;background:var(--card2);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 18px}
+.result div{padding:4px 0}
+.result small{display:block;font-size:13px;color:var(--ink2)}
+.result strong{font-size:clamp(20px,4.6vw,30px);line-height:1.2;font-variant-numeric:tabular-nums}
+.result .big strong{color:var(--ink);font-size:clamp(32px,8vw,40px)}
+.result .gain strong{color:var(--good)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink2);font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap;display:none;font-variant-numeric:tabular-nums}
+.tip b{font-size:13px}
+.tip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.taxline{margin-top:14px;font-size:14px;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+details{margin-top:12px;font-size:14px}
+details summary{cursor:pointer;color:var(--ink2)}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.both .fact strong{font-variant-numeric:tabular-nums}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--ink2)}
+footer{margin-top:24px;padding:24px 0 max(32px,env(safe-area-inset-bottom));color:#5c5c64;font-size:12.5px;border-top:1px solid var(--line)}
+footer a{color:var(--ink2);text-decoration:none;margin-right:14px}
+footer a:hover{color:var(--ink)}
+@media (max-width:620px){
+  .points,.result{grid-template-columns:1fr}
+  .points li{display:flex;align-items:baseline;gap:12px}
+  .points b{display:inline;font-size:18px;min-width:6.5em}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls .full{grid-column:1/-1}
+  .result{grid-template-columns:1fr 1fr}
+  .result .big{grid-column:1/-1}
+  nav{display:none}
+  table.cmp{font-size:14px}
+  table.cmp th,table.cmp td{padding:10px 8px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">お金の超入門</a>
+  <nav><a href="#nisa">NISA</a><a href="#ideco">iDeCo</a><a href="#sim">シミュレーション</a><a href="#start">始め方</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">投資ゼロの人のための</p>
+    <h1>3分でわかる<br>NISA と iDeCo</h1>
+    <p>どちらも「国が用意した、税金がおトクになる口座」です。<br>大事なのはこの3つだけ。</p>
+    <ul class="points">
+      <li><b>税金 0円</b><span>普通は利益の約20%が税金。NISAならゼロ。</span></li>
+      <li><b>毎月コツコツ</b><span>月1万円でもOK。自動で積み立てるだけ。</span></li>
+      <li><b>中身は1本</b><span>迷ったら全世界株（オルカン）かS&amp;P500。</span></li>
+    </ul>
+  </div>
+
+  <section id="nisa">
+    <h2><span class="num">01</span>NISA（ニーサ）</h2>
+    <p class="lead">投資で増えたお金に<strong>税金がかからない</strong>口座。いつでも引き出せる。</p>
+    <div class="facts">
+      <div class="fact"><small>1年に入れられる上限</small><strong>360万円</strong></div>
+      <div class="fact"><small>一生で使える枠</small><strong>1,800万円</strong></div>
+      <div class="fact"><small>非課税の期間</small><strong>ずっと（無期限）</strong></div>
+      <div class="fact"><small>引き出し</small><strong>いつでもOK</strong></div>
+    </div>
+    <ul class="simple">
+      <li>例：100万円が150万円に増えたら、普通は<strong>約10万円</strong>が税金。NISAなら<strong>0円</strong>。</li>
+      <li>売ったら、その分の枠は翌年また使える。</li>
+    </ul>
+  </section>
+
+  <section id="ideco">
+    <h2><span class="num">02</span>iDeCo（イデコ）</h2>
+    <p class="lead">自分でつくる年金。入れたお金の分だけ<strong>今の税金（所得税・住民税）が安くなる</strong>。</p>
+    <div class="facts">
+      <div class="fact"><small>最大のメリット</small><strong>掛金が全額 所得控除</strong></div>
+      <div class="fact"><small>最大のデメリット</small><strong>60歳まで引き出せない</strong></div>
+    </div>
+    <ul class="simple">
+      <li>年収500万円の会社員が月2万円入れると、税金が<strong>年およそ4.8万円</strong>安くなるイメージ（所得税10%＋住民税10%で計算）。</li>
+      <li>月の上限は働き方で違う。2026年12月分の掛金から引き上げられた（会社員は最大月6.2万円、自営業は月7.5万円）。専業主婦・主夫は月2.3万円のまま。</li>
+      <li>口座の管理手数料が毎月かかる（月171円〜）。</li>
+    </ul>
+    <p class="note">※ 上限額は企業年金の有無などで変わります。正確な金額は国民年金基金連合会や証券会社のサイトで確認してください。</p>
+  </section>
+
+  <section id="compare">
+    <h2><span class="num">03</span>どっちをやればいい？</h2>
+    <p class="lead">結論：<strong>まずNISA</strong>。余裕が出たらiDeCoを足す。</p>
+    <table class="cmp">
+      <thead><tr><th></th><th>NISA</th><th>iDeCo</th></tr></thead>
+      <tbody>
+        <tr><th>増えた分の税金</th><td>0円</td><td>0円（受け取るときに課税あり）</td></tr>
+        <tr><th>入れた時の節税</th><td>なし</td><td><strong>あり</strong></td></tr>
+        <tr><th>引き出し</th><td><strong>いつでも</strong></td><td>原則60歳から</td></tr>
+        <tr><th>向いている人</th><td>みんな</td><td>老後資金を別で確保したい会社員・自営業</td></tr>
+      </tbody>
+    </table>
+    <div class="verdict">結婚・家・子どもなど、途中でお金が必要になる可能性があるなら、自由に引き出せる<strong>NISAが先</strong>です。</div>
+  </section>
+
+  <section id="sim">
+    <h2><span class="num">04</span>もし、あの時から始めていたら？</h2>
+    <p class="lead">実際の基準価額で計算します。「いつから」「毎月いくら」を変えてみてください。</p>
+    <div class="card">
+      <div class="controls">
+        <div class="full">
+          <label>買うもの</label>
+          <div class="seg" role="group" aria-label="ファンド">
+            <button type="button" data-fund="acwi" aria-pressed="true">オルカン</button>
+            <button type="button" data-fund="sp500" aria-pressed="false">S&amp;P500</button>
+          </div>
+        </div>
+        <div>
+          <label for="start">いつから</label>
+          <select id="start"></select>
+        </div>
+        <div>
+          <label for="amount">毎月いくら</label>
+          <select id="amount">
+            <option value="5000">5,000円</option>
+            <option value="10000">1万円</option>
+            <option value="30000" selected>3万円</option>
+            <option value="50000">5万円</option>
+            <option value="100000">10万円</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <div class="big"><small id="r-label">今の評価額</small><strong id="r-value">—</strong></div>
+        <div><small>入れたお金（元本）</small><strong id="r-principal">—</strong></div>
+        <div class="gain"><small>増えたお金</small><strong id="r-gain">—</strong></div>
+      </div>
+
+      <div class="legend"><span><i style="background:var(--accent)"></i>評価額</span><span><i style="background:var(--principal)"></i>入れたお金（元本）</span></div>
+      <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+
+      <div class="taxline" id="taxline"></div>
+
+      <div class="both" id="both"></div>
+
+      <details>
+        <summary>計算方法とデータ</summary>
+        <p class="note">eMAXIS Slim 全世界株式（オール・カントリー）／ eMAXIS Slim 米国株式（S&amp;P500）の「基準価額（分配金再投資）」を、三菱UFJアセットマネジメント公表のデータから取得。毎月、その月の最終営業日の基準価額で決めた金額を買い、<span id="asof"></span>の基準価額で評価しています。信託報酬は基準価額に反映済み。手数料・税金は考慮していません。</p>
+      </details>
+    </div>
+    <div class="warn">⚠ 過去の成績は将来を約束しません。株価は下がる年もあり、元本割れすることもあります。2020年3月（コロナ）や2022年のように一時的に大きく下がった時期も、グラフで確認できます。</div>
+  </section>
+
+  <section id="what">
+    <h2><span class="num">05</span>オルカンとS&amp;P500、どっち？</h2>
+    <p class="lead">どちらも「たくさんの会社にまとめて投資する」商品。手数料はどちらも年0.1%未満。</p>
+    <table class="cmp">
+      <thead><tr><th></th><th>オルカン</th><th>S&amp;P500</th></tr></thead>
+      <tbody>
+        <tr><th>中身</th><td>世界中の約3,000社</td><td>アメリカの大企業500社</td></tr>
+        <tr><th>特徴</th><td>国の偏りが少なく安定寄り</td><td>過去の伸びは大きいがアメリカ頼み</td></tr>
+        <tr><th>一言で</th><td>迷ったらこれ</td><td>アメリカを信じるなら</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="start">
+    <h2><span class="num">06</span>始め方（スマホで15分）</h2>
+    <ol class="steps">
+      <li><b>ネット証券で口座をつくる</b><span>SBI証券・楽天証券など。申し込み時に「NISA口座も開く」にチェック。</span></li>
+      <li><b>つみたて設定をする</b><span>「つみたて投資枠」でオルカンかS&amp;P500を選び、毎月の金額を入れる。</span></li>
+      <li><b>あとは放置</b><span>下がっても売らない。毎日チェックしない。これが一番大事。</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  本ページは一般的な情報提供を目的としたもので、特定の金融商品の購入をすすめるものではありません。制度の内容は変わることがあります。投資の判断はご自身でお願いします。<br>
+  データ出典：三菱UFJアセットマネジメント（基準価額）。<br><br><a href="/">お金の超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
+</div></footer>
+
+<script>
+const DATA = {"acwi":{"months":["2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[10000,10271,9254,9848,10387,10429,10868,10142,10521,10758,10194,10556,10999,11361,11736,11667,10793,9170,10020,10431,10691,11032,11836,11401,11175,12431,12788,13130,13583,14347,14899,15100,15458,15483,15819,15544,16530,16366,16971,15900,15771,17283,16561,16553,16241,16758,16909,16016,17321,17017,16024,16696,17131,17078,17474,18280,19676,20006,20264,19813,19168,20589,20899,22062,23162,24097,24470,24994,26442,25027,24551,24913,26623,26586,27686,27705,26392,25579,24519,26263,27500,28978,29225,30410,32308,32705,33365,33732,34542,32176,35897,37737,38017,37521,38905,37791,37716,36180,37156],"last":"2026/12/04"},"sp500":{"months":["2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[10330,10714,11016,10121,10368,9231,9770,10372,10484,10989,10259,10619,11035,10515,10808,11227,11711,12047,12168,11089,9738,10714,11130,11252,11626,12669,12113,11892,13000,13288,13641,14043,15142,15861,15975,16444,16777,17277,16951,18163,18432,19204,17837,17684,19683,18851,18669,18301,19236,19417,18548,20365,19380,18035,18524,19213,19167,19670,20875,22664,22984,23519,22940,22238,23926,24281,26026,27391,28559,28832,29510,31789,29851,29198,29562,32262,32695,34182,33955,31801,30280,28788,30919,32527,34608,34812,36175,38371,38984,39535,39183,39424,37183,41982,44260,44399,43950,45408,44450,44816,42928,43969],"last":"2026/12/04"}};
+const NAMES = {acwi:"オルカン", sp500:"S&P500"};
+const TAX = 0.20315;
+const state = {fund:"acwi", start:"2019-01", amount:30000};
+
+const yen = v => {
+  const a = Math.abs(v);
+  const s = a >= 1e8 ? (a/1e8).toFixed(2).replace(/\.?0+$/,"")+"億" : Math.round(a/1e4).toLocaleString("ja-JP")+"万";
+  return (v<0?"−":"")+s+"円";
+};
+const ym = s => { const [y,m]=s.split("-"); return `${y}年${+m}月`; };
+
+function simulate(fund, start, amount){
+  const d = DATA[fund];
+  let i0 = d.months.indexOf(start);
+  if (i0 < 0) i0 = 0;
+  let units = 0, principal = 0;
+  const pts = [];
+  for (let i=i0;i<d.months.length;i++){
+    units += amount / d.nav[i];
+    principal += amount;
+    pts.push({m:d.months[i], principal, value: units*d.nav[i]});
+  }
+  return pts;
+}
+
+// start-month options: common range
+const common = DATA.acwi.months.filter(m => DATA.sp500.months.includes(m) && m < DATA.acwi.months[DATA.acwi.months.length-1]);
+const sel = document.getElementById("start");
+common.forEach(m => { const o=document.createElement("option"); o.value=m; o.textContent=ym(m); sel.appendChild(o); });
+sel.value = state.start;
+document.getElementById("asof").textContent = DATA.acwi.last.replace(/\//g,"/");
+
+const chartEl = document.getElementById("chart");
+const tip = document.getElementById("tip");
+const NS = "http://www.w3.org/2000/svg";
+const el = (n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e;};
+
+function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))); for(const s of [1,1.5,2,2.5,3,4,5,6,8,10]) if(s*p>=v) return s*p; return 10*p; }
+
+function draw(pts){
+  chartEl.querySelectorAll("svg").forEach(s=>s.remove());
+  const W = chartEl.clientWidth || 600, H = Math.round(Math.max(220, Math.min(320, W*0.5)));
+  const m = {l:44,r:12,t:12,b:26};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const ymax = niceMax(Math.max(...pts.map(p=>Math.max(p.value,p.principal))));
+  const x = i => m.l + (pts.length===1?iw/2: i*iw/(pts.length-1));
+  const y = v => m.t + ih - v/ymax*ih;
+  const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"積立の評価額と元本の推移"});
+  // grid
+  for(let k=0;k<=4;k++){
+    const v=ymax*k/4, yy=y(v);
+    svg.appendChild(el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"var(--grid)","stroke-width":1}));
+    const t=el("text",{x:m.l-6,y:yy+4,"text-anchor":"end"}); t.textContent = v===0?"0":yen(v).replace("円",""); svg.appendChild(t);
+  }
+  // x labels: Januaries
+  const step = pts.length>72?2:1;
+  pts.forEach((p,i)=>{ if(p.m.endsWith("-01") && (+p.m.slice(0,4))%step===0){
+    const t=el("text",{x:x(i),y:H-6,"text-anchor":"middle"}); t.textContent=p.m.slice(0,4); svg.appendChild(t);
+  }});
+  // gain area
+  let area = pts.map((p,i)=>`${i?"L":"M"}${x(i)},${y(p.value)}`).join("");
+  area += pts.slice().reverse().map((p,j)=>`L${x(pts.length-1-j)},${y(p.principal)}`).join("")+"Z";
+  svg.appendChild(el("path",{d:area,fill:"var(--accent)","fill-opacity":.10}));
+  const line = key => pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join("");
+  svg.appendChild(el("path",{d:line("principal"),fill:"none",stroke:"var(--principal)","stroke-width":2,"stroke-dasharray":"4 3","stroke-linejoin":"round"}));
+  svg.appendChild(el("path",{d:line("value"),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round"}));
+  // end marker
+  const L=pts.length-1;
+  svg.appendChild(el("circle",{cx:x(L),cy:y(pts[L].value),r:4,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2}));
+  // hover
+  const cross = el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink2)","stroke-width":1,"stroke-dasharray":"2 2",visibility:"hidden"});
+  const dot = el("circle",{r:4,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"});
+  svg.appendChild(cross); svg.appendChild(dot);
+  const hit = el("rect",{x:m.l,y:0,width:iw,height:H,fill:"transparent"});
+  svg.appendChild(hit);
+  const move = ev => {
+    const r = svg.getBoundingClientRect();
+    const cx = ((ev.touches?ev.touches[0].clientX:ev.clientX) - r.left) * W / r.width;
+    let i = Math.round((cx-m.l)/iw*(pts.length-1)); i=Math.max(0,Math.min(pts.length-1,i));
+    const p=pts[i], px=x(i);
+    cross.setAttribute("x1",px); cross.setAttribute("x2",px); cross.setAttribute("visibility","visible");
+    dot.setAttribute("cx",px); dot.setAttribute("cy",y(p.value)); dot.setAttribute("visibility","visible");
+    tip.innerHTML = `<b>${ym(p.m)}</b><br><span class="sw" style="background:var(--accent)"></span>評価額 ${yen(p.value)}<br><span class="sw" style="background:var(--principal)"></span>元本 ${yen(p.principal)}<br>${p.value>=p.principal?"＋":""}${yen(p.value-p.principal)}（${((p.value/p.principal-1)*100).toFixed(0)}%）`;
+    tip.style.display="block";
+    const left = px/W*r.width, tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0,left-tw/2), r.width-tw)+"px";
+    tip.style.top = (y(p.value)/H*r.height - tip.offsetHeight - 12 < 0 ? y(p.value)/H*r.height+14 : y(p.value)/H*r.height - tip.offsetHeight - 12)+"px";
+  };
+  const leave = ()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");};
+  hit.addEventListener("mousemove",move); hit.addEventListener("mouseleave",leave);
+  hit.addEventListener("touchstart",move,{passive:true}); hit.addEventListener("touchmove",move,{passive:true}); hit.addEventListener("touchend",leave);
+  chartEl.insertBefore(svg, tip);
+}
+
+function render(){
+  const pts = simulate(state.fund, state.start, state.amount);
+  const last = pts[pts.length-1];
+  const gain = last.value - last.principal;
+  document.getElementById("r-label").textContent = `今の評価額（${NAMES[state.fund]}）`;
+  document.getElementById("r-value").textContent = yen(last.value);
+  document.getElementById("r-principal").textContent = yen(last.principal);
+  document.getElementById("r-gain").textContent = (gain>=0?"＋":"")+yen(gain);
+  document.getElementById("taxline").innerHTML = gain>0
+    ? `💡 普通の口座なら、売るときに増えた分の約20%＝<strong>約${yen(gain*TAX)}</strong>が税金。NISAなら<strong>これが0円</strong>。`
+    : `いまは元本を下回っています。積立は「下がった時に安く多く買える」のが強みです。`;
+  const both = ["acwi","sp500"].map(f=>{const p=simulate(f,state.start,state.amount); const l=p[p.length-1];
+    return `<div class="fact"><small>${NAMES[f]}だったら</small><strong>${yen(l.value)}</strong> <span class="note">（${((l.value/l.principal-1)*100).toFixed(0)}%増）</span></div>`;}).join("");
+  document.getElementById("both").innerHTML = both;
+  draw(pts);
+}
+
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+  state.fund=b.dataset.fund;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+}));
+sel.addEventListener("change",()=>{state.start=sel.value;render();});
+document.getElementById("amount").addEventListener("change",e=>{state.amount=+e.target.value;render();});
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120);});
+render();
+</script>
+</body>
+</html>
