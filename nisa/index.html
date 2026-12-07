@@ -145,6 +145,27 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 @media (max-width:620px){.calc .controls .age{grid-column:1/-1}}
 .legend{flex-wrap:wrap;gap:2px 14px}
 .legend span{white-space:nowrap}
+.cardtitle{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.card .sub{margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.sechead{margin:28px 0 8px;font-size:17px;color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.4em;align-items:center;gap:10px;font-size:14px}
+.bar .bl{color:var(--ink2);text-align:right}
+.bar .bt{height:18px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:3px}
+.bar b{font-variant-numeric:tabular-nums}
+.bar.zero b{color:var(--good)}
+.punch{margin:16px 0 0;font-size:15px;line-height:1.8}
+.apples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ap{background:var(--card2);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line)}
+.ap small{display:block;color:var(--ink2);font-size:12.5px;font-weight:700}
+.ap .price{display:block;font-size:20px;font-weight:800;color:var(--ink);margin:4px 0}
+.ap .got{display:block;font-size:14px}
+.ap em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px}
+.ap.down{border-color:var(--accent);background:var(--accent-soft)}
+.ap.down .price{color:var(--accent)}
+.ap.up .got b{color:var(--good)}
+@media (max-width:620px){.apples{grid-template-columns:1fr}.ap{display:grid;grid-template-columns:5.5em 1fr;text-align:left;align-items:center;gap:0 10px}.ap small{grid-row:span 2}.ap em{grid-column:2;justify-self:start}}
 .datenote{font-size:12.5px;color:var(--ink2);margin:-6px 0 12px;min-height:1em}
 @media (max-width:620px){
   .duo,.saving{grid-template-columns:1fr}
@@ -155,7 +176,7 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">お金の超入門</a>
-  <nav><a href="#nisa">NISA</a><a href="#ideco">iDeCo</a><a href="#sim">シミュレーション</a><a href="#start">始め方</a></nav>
+  <nav><a href="#nisa">NISA</a><a href="#ideco">iDeCo</a><a href="#sim">シミュレーション</a><a href="#crash">暴落</a><a href="#start">始め方</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -314,8 +335,73 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
     <div class="warn">⚠ 過去の成績は将来を約束しません。2000年代はじめ（ITバブル崩壊）や2008年（リーマン・ショック）のように、何年も元本割れが続いた時期もあります。グラフで確認できます。</div>
   </section>
 
+  <section id="long">
+    <h2><span class="num">05</span>長く続けるほど、負けにくい</h2>
+    <p class="lead">NISAもiDeCoも<strong>「長く続けてこそ」</strong>の仕組み。税金がかからない分は「増えた分」なので、長く持って大きく増やすほどおトクになる。</p>
+    <div class="card">
+      <h3 class="cardtitle">持ち続けた年数ごとの「マイナスで終わった確率」</h3>
+      <p class="sub">アメリカ株（S&amp;P500・配当込み）、1871年〜2026年の毎月を始まりにして計算</p>
+      <div class="bars" role="img" aria-label="保有年数別のマイナス確率：1年27%、3年15%、5年10%、10年3%、15年0.1%、20年0%">
+        <div class="bar"><span class="bl">1年</span><span class="bt"><i style="width:100%"></i></span><b>27%</b></div>
+        <div class="bar"><span class="bl">3年</span><span class="bt"><i style="width:55.5%"></i></span><b>15%</b></div>
+        <div class="bar"><span class="bl">5年</span><span class="bt"><i style="width:37.5%"></i></span><b>10%</b></div>
+        <div class="bar"><span class="bl">10年</span><span class="bt"><i style="width:10.7%"></i></span><b>3%</b></div>
+        <div class="bar"><span class="bl">15年</span><span class="bt"><i style="width:1%"></i></span><b>0.1%</b></div>
+        <div class="bar zero"><span class="bl">20年</span><span class="bt"></span><b>0%</b></div>
+      </div>
+      <p class="punch">1年だけなら<strong>4回に1回はマイナス</strong>。でも<strong>20年持った人は、いつ始めても全員プラス</strong>でした。</p>
+      <div class="facts" style="margin:14px 0 0">
+        <div class="fact"><small>オルカン（円・2000年〜）</small><strong>12年以上で全員プラス</strong></div>
+        <div class="fact"><small>S&amp;P500（円・2000年〜）</small><strong>13年以上で全員プラス</strong></div>
+      </div>
+      <details>
+        <summary>計算の方法</summary>
+        <p class="note">ある月にまとめて買い、決めた年数そのまま持った場合の損益を、始まりの月を1か月ずつずらしてすべて計算し、マイナスだった割合を出しています（アメリカ株はRobert Shiller氏の公開データ、ドル建て・配当込み）。オルカン・S&amp;P500（円）は上のシミュレーションと同じデータ（2000年〜）で計算しており、まとめて買っても毎月積み立てても同じ結果でした。データは2026年までで、円建ての期間は約26年分と短めです。過去の結果であり、将来も同じになるとは限りません。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="crash">
+    <h2><span class="num">06</span>暴落が来ても、焦らない</h2>
+    <p class="lead">積立をしていると、いつか必ず暴落が来る。そのとき一番やってはいけないのは<strong>怖くなって売ること</strong>。積立なら、暴落は<strong>むしろ買い時</strong>。</p>
+
+    <div class="card">
+      <h3 class="cardtitle">🍎 りんごで考えてみる</h3>
+      <p class="sub">毎月1,000円ぶん、りんごを買い続けるとします。</p>
+      <div class="apples">
+        <div class="ap"><small>ふだん</small><span class="price">1個 100円</span><span class="got">1,000円で <b>10個</b></span></div>
+        <div class="ap down"><small>暴落！</small><span class="price">1個 50円</span><span class="got">1,000円で <b>20個</b></span><em>同じお金で2倍買える</em></div>
+        <div class="ap up"><small>値段が戻ると</small><span class="price">1個 100円</span><span class="got">暴落中の20個が <b>2,000円</b></span></div>
+      </div>
+      <p class="punch">暴落は「安売りセール」。積立を続けていれば、安いときにたくさん買えるので、<strong>値段が戻ったときに大きく増える</strong>。<br>逆に暴落中に売ると、50円で手放して損が確定してしまう。</p>
+    </div>
+
+    <h3 class="sechead">実際の暴落では？（円建て）</h3>
+    <table class="cmp">
+      <thead><tr><th>暴落</th><th>下がった幅</th><th>底から元の値段に戻るまで</th></tr></thead>
+      <tbody>
+        <tr><td>リーマン・ショック（2008年）</td><td>オルカン −64%<br>S&amp;P500 −58%</td><td>約4〜5年</td></tr>
+        <tr><td>コロナ・ショック（2020年）</td><td>約 −20%</td><td>約5か月</td></tr>
+        <tr><td>トランプ関税ショック（2025年）</td><td>約 −11〜15%</td><td>約3か月</td></tr>
+      </tbody>
+    </table>
+
+    <div class="verdict" style="margin-top:14px">
+      <b>リーマン・ショック直前（2007年10月）から毎月3万円を積み立てた人は？</b><br>
+      一時は −40%前後まで下がったものの、そのまま積立を続けていれば<strong>2012年にはプラスに</strong>。
+      いま（元本693万円）は、オルカンで<strong>約3,338万円</strong>、S&amp;P500で<strong>約4,847万円</strong>になっています。暴落中に安く買えた分が、あとで大きく効きました。
+    </div>
+
+    <ul class="simple" style="margin-top:14px">
+      <li><strong>売らない</strong>：下がっている時に売ると、損が確定する。</li>
+      <li><strong>積立を止めない</strong>：安く多く買えるチャンスを逃さない。</li>
+      <li><strong>見すぎない</strong>：毎日チェックすると不安になる。アプリは月1回で十分。</li>
+    </ul>
+    <p class="note">※ 月末の値で計算。2008〜2009年の数字は指数からの推計です（上のシミュレーションと同じデータ）。過去に回復したからといって、将来も必ず回復するとは限りません。生活費や近いうちに使うお金は投資に回さないのが前提です。</p>
+  </section>
+
   <section id="what">
-    <h2><span class="num">05</span>オルカンとS&amp;P500、どっち？</h2>
+    <h2><span class="num">07</span>オルカンとS&amp;P500、どっち？</h2>
     <p class="lead">どちらも「たくさんの会社にまとめて投資する」商品。手数料はどちらも年0.1%未満。</p>
     <table class="cmp">
       <thead><tr><th></th><th>オルカン</th><th>S&amp;P500</th></tr></thead>
@@ -328,11 +414,11 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
   </section>
 
   <section id="start">
-    <h2><span class="num">06</span>始め方（スマホで15分）</h2>
+    <h2><span class="num">08</span>始め方（スマホで15分）</h2>
     <ol class="steps">
       <li><b>ネット証券で口座をつくる</b><span>SBI証券・楽天証券など。NISAは申し込み時に「NISA口座も開く」にチェック。iDeCoは同じ証券会社で別に申し込む。</span></li>
       <li><b>つみたて設定をする</b><span>オルカンかS&amp;P500を選び、毎月の金額を入れる。</span></li>
-      <li><b>あとは放置</b><span>下がっても売らない。毎日チェックしない。これが一番大事。</span></li>
+      <li><b>あとは放置</b><span>下がっても売らない。毎日チェックしない。<a href="#crash">暴落が来ても焦らない</a>。これが一番大事。</span></li>
     </ol>
   </section>
 </main>
