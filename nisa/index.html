@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="HRBY Tools">
-<meta property="og:title" content="3分でわかる NISA と iDeCo">
+<meta property="og:title" content="5分でわかる NISA と iDeCo">
 <meta property="og:description" content="大事なことだけ短く。オルカン・S&amp;P500の実データで「いつから毎月いくらなら今いくら？」も試せます。">
 <meta property="og:url" content="https://money.hrby.jp.net/nisa/">
 <meta property="og:locale" content="ja_JP">
-<title>3分でわかる NISA と iDeCo｜HRBY Tools</title>
+<title>5分でわかる NISA と iDeCo｜HRBY Tools</title>
 <meta name="description" content="NISAとiDeCoを知らない人向けに、大事なことだけを短くまとめました。オルカン・S&P500の実際の基準価額で「いつから毎月いくら積み立てたら今いくら？」も試せます。">
 <style>
 :root{
@@ -183,6 +183,18 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
 @media (max-width:380px){table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:9px 6px}}
 h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 #taxline strong,#c-lock strong,#both strong,.result strong,.saving b,.saving strong{white-space:nowrap}
+.reasons{display:grid;gap:12px}
+.reason{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 58px;box-shadow:0 1px 2px rgba(68,64,60,.05)}
+.reason .rn{position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.reason>strong{display:block;font-size:18px;line-height:1.45;margin-bottom:6px}
+.reason p{margin:0;font-size:14.5px}
+.reason table.fee{margin:12px 0 6px;font-size:14px}
+.reason table.fee td:last-child{white-space:nowrap;text-align:right}
+.others{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.other{background:var(--card2);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.other b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.other p{margin:0;font-size:14px}
+@media (max-width:620px){.others{grid-template-columns:1fr}.reason{padding:16px 16px 16px 52px}.reason .rn{left:14px;top:16px}}
 .datenote{font-size:12.5px;color:var(--ink2);margin:-6px 0 12px;min-height:1em}
 @media (max-width:620px){
   .duo,.saving{grid-template-columns:1fr}
@@ -199,7 +211,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 <main class="wrap">
   <div class="hero">
     <p class="kicker">投資ゼロの<wbr>人の<wbr>ための</p>
-    <h1><span class="nw">3</span>分で<wbr>わかる<br>NISA と<wbr> iDeCo</h1>
+    <h1><span class="nw">5</span>分で<wbr>わかる<br>NISA と<wbr> iDeCo</h1>
     <p>どちらも<span class="nw">「国が<wbr>用意した、</span><span class="nw">税金が<wbr>おトクに<wbr>なる<wbr>仕組み」</span>です。<br>大事なのは<wbr>この<span class="nw">3</span>つだけ。</p>
     <ul class="points">
       <li><b>税金が<wbr>おトク</b><span>NISAは<wbr>増えた<wbr>分が<wbr>非課税。<br>iDeCoは<wbr>今の<wbr>税金も<wbr>安くなる。</span></li>
@@ -421,16 +433,65 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
   </section>
 
   <section id="what">
-    <h2><span class="num">07</span>オルカン vs <span class="nw">S&amp;P500</span></h2>
-    <p class="lead">どちらも<wbr>「たくさんの<wbr>会社に<wbr>まとめて<wbr>投資する」商品。<wbr>手数料は<wbr>どちらも<wbr>年<span class="nw">0.1%</span>未満。</p>
+    <h2><span class="num">07</span>なぜオルカンか<wbr><span class="nw">S&amp;P500</span>？</h2>
+    <p class="lead">どちらも<wbr>「たくさんの<wbr>会社に<wbr>まとめて<wbr>投資する」インデックスファンド。<wbr>長く<wbr>続ける<wbr>人に<wbr>向いている<wbr>理由は<span class="nw">3</span>つ。</p>
+
+    <div class="reasons">
+      <div class="reason">
+        <span class="rn">1</span>
+        <strong>手数料が<wbr>とても<wbr>安い</strong>
+        <p>手数料<wbr>（信託報酬）は<wbr>持っている<wbr>間ずっと、<wbr>毎年<wbr>引かれ続ける。<wbr>わずかな<wbr>差でも、<wbr>長く<wbr>続ける<wbr>ほど<wbr>大きな<wbr>差に<wbr>なる。</p>
+        <table class="cmp fee">
+          <thead><tr><th>年間の<wbr>手数料</th><th><span class="nw">20年</span>後</th></tr></thead>
+          <tbody>
+            <tr><td><span class="nw">0.06%</span><wbr>（オルカンなど）</td><td><b><span class="nw">約1,230万円</span></b></td></tr>
+            <tr><td>0.2%</td><td><span class="nw">約1,210万円</span></td></tr>
+            <tr><td>0.8%</td><td><span class="nw">約1,129万円</span></td></tr>
+            <tr><td><span class="nw">1.5%</span><wbr>（よく<wbr>ある<wbr>投資信託）</td><td><span class="nw">約1,044万円</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">毎月<span class="nw">3万円</span>・<span class="nw">20年</span><wbr>（元本<span class="nw">720万円</span>）、<wbr>手数料を<wbr>引く<wbr>前に<wbr>年<span class="nw">5%</span>で<wbr>増えると<wbr>仮定した<wbr>計算。<span class="nw">0.06%</span>と<span class="nw">1.5%</span>では<strong><span class="nw">約186万円</span></strong>の<wbr>差。</p>
+      </div>
+      <div class="reason">
+        <span class="rn">2</span>
+        <strong>中身が<wbr>自動で<wbr>入れ替わる</strong>
+        <p><b>オルカン</b>は<wbr>世界<span class="nw">約50</span>か<wbr>国・<span class="nw">約2,500社</span>以上。<wbr>成長して<wbr>大きくなった<wbr>会社ほど<wbr>組み入れる<wbr>割合が<wbr>自動で<wbr>増え、<wbr>小さくなった<wbr>会社は<wbr>減ったり<wbr>外れたりする。<wbr>中身は<wbr>定期的に<wbr>見直されるので、<strong>その<wbr>ときどきの<wbr>世界の<wbr>成長企業に<wbr>乗り続けられる</strong>。</p>
+        <p style="margin-top:8px"><b>S&amp;P500</b>は、<wbr>利益を<wbr>出している<wbr>アメリカの<wbr>大企業<span class="nw">500社</span>。<wbr>条件を<wbr>満たさなくなった<wbr>会社は<wbr>外れ、<wbr>新しく<wbr>伸びてきた<wbr>会社が<wbr>入る。</p>
+        <p style="margin-top:8px">自分で<wbr>「どの<wbr>会社が<wbr>伸びるか」を<wbr>当てなくていいのが<wbr>最大の<wbr>強み。</p>
+      </div>
+      <div class="reason">
+        <span class="rn">3</span>
+        <strong>分散されていて、<wbr>値動きが<wbr>比較的<wbr>おだやか</strong>
+        <p><span class="nw">1社</span>や<span class="nw">1</span>つの<wbr>業界が<wbr>ダメに<wbr>なっても、<wbr>全体への<wbr>影響は<wbr>小さい。<wbr>暴落しても<wbr>戻りやすく、<strong>途中で<wbr>やめずに<wbr>続けやすい</strong>。<wbr>長く<wbr>続ける<wbr>ことが<wbr>一番<wbr>大事な<wbr>積立では、<wbr>これが<wbr>効く。</p>
+      </div>
+    </div>
+
+    <h3 class="sechead">ほかの<wbr>人気商品とのちが<wbr>い</h3>
+    <div class="others">
+      <div class="other">
+        <b>NASDAQ100<wbr>（ナスダック）</b>
+        <p>アメリカの<wbr>ハイテク中心の<span class="nw">約100社</span>。<wbr>伸びる<wbr>時期は<wbr>大きく<wbr>伸びるが、<wbr>IT業界に<wbr>偏っている<wbr>分、<wbr>下がる<wbr>時も<wbr>大きい。<span class="nw">2000年</span>の<wbr>ITバブル崩壊では<strong><span class="nw">約8</span>割下がり、<wbr>元に<wbr>戻るまで<span class="nw">約15年</span></strong>かかった。<wbr>手数料も<wbr>年<span class="nw">0.2%</span>前後と<wbr>少し<wbr>高め。</p>
+      </div>
+      <div class="other">
+        <b>FANG+<wbr>（ファングプラス）</b>
+        <p>アメリカの<wbr>巨大IT企業<strong><span class="nw">10社</span>だけ</strong>に<wbr>集中投資。<wbr>爆発力は<wbr>あるが、<wbr>反動も<wbr>大きい<wbr>（<span class="nw">2022年</span>は<span class="nw">1年</span>で<span class="nw">約4</span>割下落〔ドル建て<wbr>〕）。<wbr>手数料も<wbr>年<span class="nw">0.8%</span>前後と<wbr>高め。<wbr>数社の<wbr>調子に<wbr>すべてが<wbr>左右される。</p>
+      </div>
+    </div>
+    <div class="verdict" style="margin-top:14px">
+      短い<wbr>期間で<wbr>大きく<wbr>増やすより、<strong>何十年も<wbr>やめずに<wbr>続けられる<wbr>こと</strong>の<wbr>方が<wbr>大事。<wbr>だから、<wbr>安くて、<wbr>分散されていて、<wbr>中身が<wbr>自動で<wbr>入れ替わる<wbr>オルカンや<wbr><span class="nw">S&amp;P500</span>が<wbr>「最初の<span class="nw">1</span>本」に<wbr>向いている。
+    </div>
+
+    <h3 class="sechead">オルカン と<wbr> <span class="nw">S&amp;P500</span> の<wbr>比較</h3>
     <table class="cmp">
       <thead><tr><th></th><th>オルカン</th><th>S&amp;P500</th></tr></thead>
       <tbody>
-        <tr><th>中身</th><td>世界中の<span class="nw"><span class="nw">約3,000社</span></span></td><td>アメリカの<span class="nw">大企業<span class="nw">500社</span></span></td></tr>
-        <tr><th>特徴</th><td>国の<wbr>偏りが<wbr>少なく<span class="nw">安定寄り</span></td><td>過去の<wbr>伸びは<wbr>大きいが<span class="nw">アメリカ頼み</span></td></tr>
+        <tr><th>中身</th><td>世界の<span class="nw">約2,500社</span>以上</td><td>アメリカの<wbr>大企業<span class="nw">500社</span></td></tr>
+        <tr><th>手数料</th><td>年<span class="nw">0.1%</span>未満</td><td>年<span class="nw">0.1%</span>未満</td></tr>
+        <tr><th>特徴</th><td>国の<wbr>偏りが<wbr>少なく<wbr>安定寄り</td><td>過去の<wbr>伸びは<wbr>大きいが<wbr>アメリカ頼み</td></tr>
         <tr><th>一言で</th><td>迷ったら<wbr>これ</td><td>アメリカを<wbr>信じるなら</td></tr>
       </tbody>
     </table>
+    <p class="note">※ オルカンの<wbr>中身も<wbr>いまは<span class="nw">約6</span>割が<wbr>アメリカ企業。<wbr>アメリカが<wbr>強い間は<wbr>両者の<wbr>値動きは<wbr>似ている。<wbr>手数料の<wbr>数字は<wbr>目安で、<wbr>商品や<wbr>時期に<wbr>よって<wbr>変わります。</p>
   </section>
 
   <section id="start">
