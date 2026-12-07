@@ -167,7 +167,8 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 .ap.up .got b{color:var(--good)}
 @media (max-width:620px){.apples{grid-template-columns:1fr}.ap{display:grid;grid-template-columns:5.5em 1fr;text-align:left;align-items:center;gap:0 10px}.ap small{grid-row:span 2}.ap em{grid-column:2;justify-self:start}}
 .nw{display:inline-block}
-body{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#taxline,#c-lock,#c-breakdown,#c-total-label,#datenote,#both,.tip,#r-label{word-break:normal}
 h1,h2,h3,.duo strong,.cardtitle{text-wrap:balance}
 table.cmp small{font-size:12.5px;color:var(--ink2)}
 @media (max-width:620px){
@@ -189,57 +190,57 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">お金の超入門</a>
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">お金の<wbr>超入門</a>
   <nav><a href="#nisa">NISA</a><a href="#ideco">iDeCo</a><a href="#sim">シミュレーション</a><a href="#crash">暴落</a><a href="#start">始め方</a></nav>
 </div></header>
 
 <main class="wrap">
   <div class="hero">
-    <p class="kicker">投資ゼロの人のための</p>
-    <h1>3分でわかる<br>NISA と iDeCo</h1>
-    <p>どちらも<span class="nw">「国が用意した、</span><span class="nw">税金がおトクになる仕組み」</span>です。<br>大事なのはこの3つだけ。</p>
+    <p class="kicker">投資ゼロの<wbr>人の<wbr>ための</p>
+    <h1>3分で<wbr>わかる<br>NISA と<wbr> iDeCo</h1>
+    <p>どちらも<span class="nw">「国が<wbr>用意した、</span><span class="nw">税金が<wbr>おトクに<wbr>なる<wbr>仕組み」</span>です。<br>大事なのは<wbr>この<wbr>3つだけ。</p>
     <ul class="points">
-      <li><b>税金がおトク</b><span>NISAは増えた分が非課税。<br>iDeCoは今の税金も安くなる。</span></li>
-      <li><b>毎月コツコツ</b><span>少額からOK。自動で積み立てるだけ。</span></li>
-      <li><b>中身は1本</b><span>迷ったら<span class="nw">全世界株（オルカン）</span>か<span class="nw">S&amp;P500。</span></span></li>
+      <li><b>税金が<wbr>おトク</b><span>NISAは<wbr>増えた<wbr>分が<wbr>非課税。<br>iDeCoは<wbr>今の<wbr>税金も<wbr>安くなる。</span></li>
+      <li><b>毎月<wbr>コツコツ</b><span>少額から<wbr>OK。<wbr>自動で<wbr>積み立てるだけ。</span></li>
+      <li><b>中身は<wbr>1本</b><span>迷ったら<span class="nw">全世界株<wbr>（オルカン）</span>か<span class="nw">S&amp;P500。</span></span></li>
     </ul>
   </div>
 
   <section id="nisa">
-    <h2><span class="num">01</span>NISA（ニーサ）</h2>
-    <p class="lead">投資で増えたお金に<strong>税金がかからない</strong>口座。いつでも引き出せる。</p>
+    <h2><span class="num">01</span>NISA<wbr>（ニーサ）</h2>
+    <p class="lead">投資で<wbr>増えた<wbr>お金に<strong>税金が<wbr>かからない</strong>口座。<wbr>いつでも<wbr>引き出せる。</p>
     <div class="facts">
-      <div class="fact"><small>1年に入れられる上限</small><strong>360万円</strong></div>
-      <div class="fact"><small>一生で使える枠</small><strong>1,800万円</strong></div>
-      <div class="fact"><small>非課税の期間</small><strong>ずっと（無期限）</strong></div>
-      <div class="fact"><small>引き出し</small><strong>いつでもOK</strong></div>
+      <div class="fact"><small>1年に<wbr>入れられる<wbr>上限</small><strong>360万円</strong></div>
+      <div class="fact"><small>一生で<wbr>使える<wbr>枠</small><strong>1,800万円</strong></div>
+      <div class="fact"><small>非課税の<wbr>期間</small><strong>ずっと<wbr>（無期限）</strong></div>
+      <div class="fact"><small>引き出し</small><strong>いつでも<wbr>OK</strong></div>
     </div>
     <ul class="simple">
-      <li>例：100万円が150万円に増えたら、普通は<strong>約10万円</strong>が税金。NISAなら<strong>0円</strong>。</li>
-      <li>売ったら、その分の枠は翌年また使える。</li>
+      <li>例：100万円が<wbr>150万円に<wbr>増えたら、<wbr>普通は<strong>約10万円</strong>が<wbr>税金。<wbr>NISAなら<strong>0円</strong>。</li>
+      <li>売ったら、<wbr>その<wbr>分の<wbr>枠は<wbr>翌年また<wbr>使える。</li>
     </ul>
   </section>
 
   <section id="ideco">
-    <h2><span class="num">02</span>iDeCo（イデコ）</h2>
-    <p class="lead">自分でつくる年金。入れたお金が<strong class="nw">全額「所得控除」</strong>になり、<strong><span class="nw">毎年の所得税・住民税が</span><span class="nw">安くなる</span></strong>。</p>
+    <h2><span class="num">02</span>iDeCo<wbr>（イデコ）</h2>
+    <p class="lead">自分で<wbr>つくる<wbr>年金。<wbr>入れた<wbr>お金が<strong class="nw">全額<wbr>「所得控除」</strong>に<wbr>なり、<strong><span class="nw">毎年の<wbr>所得税・住民税が</span><span class="nw">安くなる</span></strong>。</p>
 
     <div class="duo">
       <div class="box plus">
-        <span class="tag">いちばんのメリット</span>
-        <strong>入れるだけで、<span class="nw">毎年の税金が安くなる</span></strong>
-        <p>掛金がまるごと所得から引かれるので、所得税と住民税が下がる。増えた分も非課税。受け取るときも控除がある。</p>
+        <span class="tag">いちばんの<wbr>メリット</span>
+        <strong>入れるだけで、<span class="nw">毎年の<wbr>税金が<wbr>安くなる</span></strong>
+        <p>掛金が<wbr>まる<wbr>ごと<wbr>所得から<wbr>引かれるので、<wbr>所得税と<wbr>住民税が<wbr>下がる。<wbr>増えた<wbr>分も<wbr>非課税。<wbr>受け取る<wbr>ときも<wbr>控除が<wbr>ある。</p>
       </div>
       <div class="box minus">
         <span class="tag">そのかわり</span>
         <strong>年金なので、<span class="nw">原則60歳まで</span><span class="nw">引き出せない</span></strong>
-        <p>途中で「やっぱり使いたい」はできない。生活費とは別の、老後のためのお金で。</p>
+        <p>途中で<wbr>「やっぱり<wbr>使いたい」は<wbr>できない。<wbr>生活費とは<wbr>別の、<wbr>老後の<wbr>ための<wbr>お金で。</p>
       </div>
     </div>
 
     <div class="card calc" id="ideco-calc">
-      <h3>あなたの場合、<span class="nw">税金はいくら安くなる？</span></h3>
-      <p class="sub">働き方・年収・掛金・年齢を選ぶと、<span class="nw">ざっくり計算します。</span></p>
+      <h3>あなたの<wbr>場合、<span class="nw">税金は<wbr>いくら<wbr>安くなる？</span></h3>
+      <p class="sub">働き方・年収・掛金・年齢を<wbr>選ぶと、<span class="nw">ざっくり計算します。</span></p>
       <div class="controls">
         <div class="full" style="grid-column:1/-1">
           <label for="c-work">働き方</label>
@@ -251,63 +252,65 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
           </select>
         </div>
         <div><label for="c-income" id="c-income-label">年収</label><select id="c-income"></select></div>
-        <div><label for="c-pay">毎月の掛金</label><select id="c-pay"></select></div>
-        <div class="age"><label for="c-age">今の年齢</label><select id="c-age"></select></div>
+        <div><label for="c-pay">毎月の<wbr>掛金</label><select id="c-pay"></select></div>
+        <div class="age"><label for="c-age">今の<wbr>年齢</label><select id="c-age"></select></div>
+        <div class="age"><label for="c-end">何歳まで<wbr>掛ける</label><select id="c-end"></select></div>
       </div>
       <div class="saving" aria-live="polite">
-        <div class="hero-num"><small>1年で安くなる税金</small><strong id="c-year">—</strong><span id="c-breakdown"></span></div>
+        <div class="hero-num"><small>1年で<wbr>安くなる<wbr>税金</small><strong id="c-year">—</strong><span id="c-breakdown"></span></div>
         <div class="side">
-          <div><small id="c-total-label">60歳まで続けると</small><b id="c-total">—</b></div>
-          <div><small>1年で入れるお金</small><b id="c-annual">—</b></div>
+          <div><small id="c-total-label">60歳まで<wbr>続けると</small><b id="c-total">—</b></div>
+          <div><small>1年で<wbr>入れる<wbr>お金</small><b id="c-annual">—</b></div>
         </div>
       </div>
       <div class="lockline" id="c-lock"></div>
       <details>
-        <summary>計算の前提</summary>
-        <p class="note">2026年分の税制（給与所得控除・基礎控除）で概算。社会保険料は年収（自営業は所得）の15%と仮定し、扶養・住宅ローンなどほかの控除はないものとしています。所得税は復興特別所得税（2.1%）込み、住民税は所得割10%。実際の金額は人によって変わるので目安として使ってください。</p>
+        <summary>計算の<wbr>前提</summary>
+        <p class="note">2026年分の<wbr>税制<wbr>（給与所得控除・基礎控除）で<wbr>概算し、<wbr>毎年<wbr>同じ<wbr>年収・<wbr>同じ<wbr>掛金で<wbr>「何歳まで<wbr>掛ける」まで<wbr>続けたとして<wbr>合計しています。<wbr>65歳・70歳まで<wbr>掛けるには、<wbr>年金を<wbr>まだ<wbr>受け取っていないなどの<wbr>条件が<wbr>あります。<wbr>社会保険料は<wbr>年収<wbr>（自営業は<wbr>所得）の<wbr>15%と<wbr>仮定し、<wbr>扶養・住宅ローンなど<wbr>ほかの<wbr>控除は<wbr>ない<wbr>ものと<wbr>しています。<wbr>所得税は<wbr>復興特別所得税<wbr>（2.1%）<wbr>込み、<wbr>住民税は<wbr>所得割10%。<wbr>実際の<wbr>金額は<wbr>人に<wbr>よって<wbr>変わるので<wbr>目安と<wbr>して<wbr>使ってください。</p>
       </details>
     </div>
 
-    <h3 style="margin:28px 0 8px;font-size:17px;color:var(--ink)">掛金の上限<span class="nw">（月額・2026年12月分から）</span></h3>
+    <h3 style="margin:28px 0 8px;font-size:17px;color:var(--ink)">掛金の<wbr>上限<span class="nw">（月額・2026年12月<wbr>分から）</span></h3>
     <table class="cmp limits">
       <thead><tr><th>働き方</th><th>上限</th></tr></thead>
       <tbody>
-        <tr><td><span class="nw">自営業・</span><span class="nw">フリーランス</span><small>国民年金基金・付加保険料と合わせて</small></td><td>7.5万円</td></tr>
+        <tr><td><span class="nw">自営業・</span><span class="nw">フリーランス</span><small>国民年金基金・付加保険料と<wbr>合わせて</small></td><td>7.5万円</td></tr>
         <tr><td>会社員<span class="nw">（企業年金なし）</span></td><td>6.2万円</td></tr>
-        <tr><td>会社員<span class="nw">（企業年金あり）</span><small>企業型DC・DBなど会社の掛金を引いた残り</small></td><td>6.2万円<small>− 会社の掛金</small></td></tr>
-        <tr><td>公務員<small>共済の掛金相当額を引いた残り（所属先で確認）</small></td><td>6.2万円<small>− 共済の分</small></td></tr>
+        <tr><td>会社員<span class="nw">（企業年金あり）</span><small>企業型DC・DBなど<wbr>会社の<wbr>掛金を<wbr>引いた<wbr>残り</small></td><td>6.2万円<small>− 会社の<wbr>掛金</small></td></tr>
+        <tr><td>公務員<small>共済の<wbr>掛金相当額を<wbr>引いた<wbr>残り<wbr>（所属先で<wbr>確認）</small></td><td>6.2万円<small>− 共済の<wbr>分</small></td></tr>
         <tr><td>専業主婦・主夫</td><td>2.3万円</td></tr>
       </tbody>
     </table>
     <ul class="simple" style="margin-top:12px">
-      <li>掛金は月5,000円から、1,000円単位で決められる。</li>
-      <li>口座の管理手数料が毎月かかる（月171円〜）。</li>
+      <li>掛金は<wbr>月5,000円から、<wbr>1,000円単位で<wbr>決められる。</li>
+      <li>掛けられるのは<strong>最長70歳に<wbr>なるまで</strong>（2026年12月から。<wbr>65歳以降などは<wbr>「年金を<wbr>まだ<wbr>受け取っていない」などの<wbr>条件あり）。</li>
+      <li>口座の<wbr>管理手数料が<wbr>毎月かかる<wbr>（月171円〜）。</li>
     </ul>
-    <p class="note">※ 引き上げは2026年12月分の掛金（2027年1月の引き落とし）から。正確な上限は国民年金基金連合会や加入先の金融機関で確認してください。</p>
+    <p class="note">※ 引き上げは<wbr>2026年12月分の<wbr>掛金<wbr>（2027年1月の<wbr>引き落とし）から。<wbr>正確な<wbr>上限は<wbr>国民年金基金連合会や<wbr>加入先の<wbr>金融機関で<wbr>確認してください。</p>
   </section>
 
   <section id="compare">
-    <h2><span class="num">03</span>NISA と iDeCo の違い</h2>
-    <p class="lead">どちらか一方でも、両方でもOK。<span class="nw">違いはここだけ。</span></p>
+    <h2><span class="num">03</span>NISA と<wbr> iDeCo の<wbr>違い</h2>
+    <p class="lead">どちらか<wbr>一方でも、<wbr>両方でも<wbr>OK。<span class="nw">違いは<wbr>ここだけ。</span></p>
     <table class="cmp">
       <thead><tr><th></th><th>NISA</th><th>iDeCo</th></tr></thead>
       <tbody>
-        <tr><th>入れた時の節税</th><td>なし</td><td><strong>あり</strong><br><small>（全額<span class="nw">所得控除）</span></small></td></tr>
-        <tr><th>増えた分の税金</th><td>0円</td><td>0円</td></tr>
-        <tr><th>受け取る時</th><td>税金なし</td><td>控除あり<br><small class="nw">（超えると課税）</small></td></tr>
+        <tr><th>入れた<wbr>時の<wbr>節税</th><td>なし</td><td><strong>あり</strong><br><small>（全額<span class="nw">所得控除）</span></small></td></tr>
+        <tr><th>増えた<wbr>分の<wbr>税金</th><td>0円</td><td>0円</td></tr>
+        <tr><th>受け取る<wbr>時</th><td>税金なし</td><td>控除あり<br><small class="nw">（超えると<wbr>課税）</small></td></tr>
         <tr><th>引き出し</th><td>いつでも</td><td>原則60歳から</td></tr>
-        <tr><th>月の上限</th><td>30万円<br><small class="nw">（年360万）</small></td><td><span class="nw">2.3万〜7.5万円</span></td></tr>
+        <tr><th>月の<wbr>上限</th><td>30万円<br><small class="nw">（年360万）</small></td><td><span class="nw">2.3万〜7.5万円</span></td></tr>
       </tbody>
     </table>
   </section>
 
   <section id="sim">
-    <h2><span class="num">04</span><span class="nw">もし、あの時から</span><span class="nw">始めていたら？</span></h2>
-    <p class="lead">実際のデータで計算します。<br><span class="nw">「いつから」「毎月いくら」を</span><span class="nw">変えてみてください。</span></p>
+    <h2><span class="num">04</span><span class="nw">もし、<wbr>あの<wbr>時から</span><span class="nw">始めていたら？</span></h2>
+    <p class="lead">実際の<wbr>データで<wbr>計算します。<br><span class="nw">「いつから」<wbr>「毎月いくら」を</span><span class="nw">変えてみてください。</span></p>
     <div class="card">
       <div class="controls four">
         <div class="full" style="grid-column:1/-1">
-          <label>買うもの</label>
+          <label>買う<wbr>もの</label>
           <div class="seg" role="group" aria-label="ファンド">
             <button type="button" data-fund="acwi" aria-pressed="true">オルカン</button>
             <button type="button" data-fund="sp500" aria-pressed="false">S&amp;P500</button>
@@ -329,12 +332,12 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
       <p class="datenote" id="datenote"></p>
 
       <div class="result" aria-live="polite">
-        <div class="big"><small id="r-label">今の評価額</small><strong id="r-value">—</strong></div>
-        <div><small>入れたお金（元本）</small><strong id="r-principal">—</strong></div>
-        <div class="gain"><small>増えたお金</small><strong id="r-gain">—</strong></div>
+        <div class="big"><small id="r-label">今の<wbr>評価額</small><strong id="r-value">—</strong></div>
+        <div><small>入れた<wbr>お金<wbr>（元本）</small><strong id="r-principal">—</strong></div>
+        <div class="gain"><small>増えた<wbr>お金</small><strong id="r-gain">—</strong></div>
       </div>
 
-      <div class="legend"><span><i style="background:var(--accent)"></i>評価額</span><span><i style="background:var(--principal)"></i>入れたお金（元本）</span><span><i style="background:var(--grid);height:10px"></i>指数からの推計</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>評価額</span><span><i style="background:var(--principal)"></i>入れた<wbr>お金<wbr>（元本）</span><span><i style="background:var(--grid);height:10px"></i>ファンドが<wbr>できる<wbr>前<wbr>（指数から<wbr>計算）</span></div>
       <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
 
       <div class="taxline" id="taxline"></div>
@@ -342,19 +345,19 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
       <div class="both" id="both"></div>
 
       <details>
-        <summary>計算方法とデータ</summary>
-        <p class="note">ファンドができてから（S&amp;P500は2018年7月、オルカンは2018年10月）は、eMAXIS Slim 米国株式（S&amp;P500）／ eMAXIS Slim 全世界株式（オール・カントリー）の「基準価額（分配金再投資）」を三菱UFJアセットマネジメントの公表データから使用。それより前は指数から推計しています（S&amp;P500：配当込みのS&amp;P500指数〔Shiller氏の月次データ〕、オルカン：MSCI ACWI 配当込み指数〔MSCI公表〕を、ドル円の月平均レートで円に換算し、ファンド設定時の基準価額につなげたもの）。推計期間は信託報酬を引いていません。毎月その月の基準価額で決めた金額を買い、<span id="asof"></span>の基準価額で評価。手数料・税金は考慮していません。</p>
+        <summary>計算方法と<wbr>データ</summary>
+        <p class="note">ファンドが<wbr>できてから<wbr>（S&amp;P500は<wbr>2018年7月、<wbr>オルカンは<wbr>2018年10月）は、<wbr>eMAXIS Slim 米国株式<wbr>（S&amp;P500）<wbr>／ eMAXIS Slim 全世界株式<wbr>（オール・カントリー）の<wbr>「基準価額<wbr>（分配金再投資）」を<wbr>三菱UFJアセットマネジメントの<wbr>公表データから<wbr>使用。<wbr>それより<wbr>前は<wbr>指数から<wbr>推計しています<wbr>（S&amp;P500：配当込みの<wbr>S&amp;P500指数〔Shiller氏の<wbr>月次データ〕、<wbr>オルカン：MSCI ACWI 配当込み指数〔MSCI公表〕を、<wbr>ドル円の<wbr>月平均レートで<wbr>円に<wbr>換算し、<wbr>ファンド設定時の<wbr>基準価額に<wbr>つなげた<wbr>もの）。<wbr>推計期間は<wbr>信託報酬を<wbr>引いていません。<wbr>毎月<wbr>その<wbr>月の<wbr>基準価額で<wbr>決めた<wbr>金額を<wbr>買い、<span id="asof"></span>の<wbr>基準価額で<wbr>評価。<wbr>手数料・税金は<wbr>考慮していません。</p>
       </details>
     </div>
-    <div class="warn">⚠ 過去の成績は将来を約束しません。2000年代はじめ（ITバブル崩壊）や2008年（リーマン・ショック）のように、何年も元本割れが続いた時期もあります。グラフで確認できます。</div>
+    <div class="warn">⚠ 過去の<wbr>成績は<wbr>将来を<wbr>約束しません。<wbr>2000年代はじめ<wbr>（ITバブル崩壊）<wbr>や<wbr>2008年<wbr>（リーマン・ショック）のように、<wbr>何年も<wbr>元本割れが<wbr>続いた<wbr>時期も<wbr>あります。<wbr>グラフで<wbr>確認できます。</div>
   </section>
 
   <section id="long">
-    <h2><span class="num">05</span><span class="nw">長く続けるほど、</span><span class="nw">負けにくい</span></h2>
-    <p class="lead">NISAもiDeCoも<strong>「長く続けてこそ」</strong>の仕組み。税金がかからない分は「増えた分」なので、長く持って大きく増やすほどおトクになる。</p>
+    <h2><span class="num">05</span><span class="nw">長く<wbr>続ける<wbr>ほど、</span><span class="nw">負けに<wbr>くい</span></h2>
+    <p class="lead">NISAも<wbr>iDeCoも<strong>「長く<wbr>続けてこそ」</strong>の<wbr>仕組み。<wbr>税金が<wbr>かからない<wbr>分は<wbr>「増えた<wbr>分」なので、<wbr>長く<wbr>持って<wbr>大きく<wbr>増やすほど<wbr>おトクに<wbr>なる。</p>
     <div class="card">
-      <h3 class="cardtitle"><span class="nw">持ち続けた年数ごとの</span><span class="nw">「マイナスで終わった確率」</span></h3>
-      <p class="sub">アメリカ株（S&amp;P500・配当込み）、1871年〜2026年の毎月を始まりにして計算</p>
+      <h3 class="cardtitle"><span class="nw">持ち続けた<wbr>年数ごとの</span><span class="nw">「マイナスで<wbr>終わった<wbr>確率」</span></h3>
+      <p class="sub">アメリカ株<wbr>（S&amp;P500・<wbr>配当込み）、<wbr>1871年〜2026年の<wbr>毎月を<wbr>始まりに<wbr>して<wbr>計算</p>
       <div class="bars" role="img" aria-label="保有年数別のマイナス確率：1年27%、3年15%、5年10%、10年3%、15年0.1%、20年0%">
         <div class="bar"><span class="bl">1年</span><span class="bt"><i style="width:100%"></i></span><b>27%</b></div>
         <div class="bar"><span class="bl">3年</span><span class="bt"><i style="width:55.5%"></i></span><b>15%</b></div>
@@ -363,83 +366,84 @@ table.cmp small{font-size:12.5px;color:var(--ink2)}
         <div class="bar"><span class="bl">15年</span><span class="bt"><i style="width:1%"></i></span><b>0.1%</b></div>
         <div class="bar zero"><span class="bl">20年</span><span class="bt"></span><b>0%</b></div>
       </div>
-      <p class="punch">1年だけなら<strong>4回に1回はマイナス</strong>。でも<strong>20年持った人は、いつ始めても全員プラス</strong>でした。</p>
+      <p class="punch">1年だけなら<strong>4回に<wbr>1回は<wbr>マイナス</strong>。<wbr>でも<strong>20年<wbr>持った<wbr>人は、<wbr>いつ始めても<wbr>全員<wbr>プラス</strong>でした。</p>
       <div class="facts" style="margin:14px 0 0">
-        <div class="fact"><small>オルカン（円・2000年〜）</small><strong><span class="nw">12年以上で</span><span class="nw">全員プラス</span></strong></div>
-        <div class="fact"><small>S&amp;P500（円・2000年〜）</small><strong><span class="nw">13年以上で</span><span class="nw">全員プラス</span></strong></div>
+        <div class="fact"><small>オルカン<wbr>（円・2000年〜）</small><strong><span class="nw">12年以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
+        <div class="fact"><small>S&amp;P500<wbr>（円・2000年〜）</small><strong><span class="nw">13年以上で</span><span class="nw">全員<wbr>プラス</span></strong></div>
       </div>
       <details>
-        <summary>計算の方法</summary>
-        <p class="note">ある月にまとめて買い、決めた年数そのまま持った場合の損益を、始まりの月を1か月ずつずらしてすべて計算し、マイナスだった割合を出しています（アメリカ株はRobert Shiller氏の公開データ、ドル建て・配当込み）。オルカン・S&amp;P500（円）は上のシミュレーションと同じデータ（2000年〜）で計算しており、まとめて買っても毎月積み立てても同じ結果でした。データは2026年までで、円建ての期間は約26年分と短めです。過去の結果であり、将来も同じになるとは限りません。</p>
+        <summary>計算の<wbr>方法</summary>
+        <p class="note">ある<wbr>月に<wbr>まとめて<wbr>買い、<wbr>決めた<wbr>年数<wbr>そのまま<wbr>持った<wbr>場合の<wbr>損益を、<wbr>始まりの<wbr>月を<wbr>1か<wbr>月ずつずらして<wbr>すべて<wbr>計算し、<wbr>マイナスだった<wbr>割合を<wbr>出しています<wbr>（アメリカ株は<wbr>Robert Shiller氏の<wbr>公開データ、<wbr>ドル建て・配当込み）。<wbr>オルカン・S&amp;P500<wbr>（円）は<wbr>上の<wbr>シミュレーションと<wbr>同じ<wbr>データ<wbr>（2000年〜）で<wbr>計算しており、<wbr>まとめて<wbr>買っても<wbr>毎月<wbr>積み立てても<wbr>同じ<wbr>結果でした。<wbr>データは<wbr>2026年までで、<wbr>円建ての<wbr>期間は<wbr>約26年分と<wbr>短めです。<wbr>過去の<wbr>結果であり、<wbr>将来も<wbr>同じに<wbr>なるとは<wbr>限りません。</p>
       </details>
     </div>
   </section>
 
   <section id="crash">
-    <h2><span class="num">06</span><span class="nw">暴落が来ても、</span><span class="nw">焦らない</span></h2>
-    <p class="lead">積立をしていると、いつか必ず暴落が来る。そのとき一番やってはいけないのは<strong>怖くなって売ること</strong>。積立なら、暴落は<strong>むしろ買い時</strong>。</p>
+    <h2><span class="num">06</span><span class="nw">暴落が<wbr>来ても、</span><span class="nw">焦らない</span></h2>
+    <p class="lead">積立を<wbr>していると、<wbr>いつか<wbr>必ず<wbr>暴落が<wbr>来る。<wbr>その<wbr>とき<wbr>一番<wbr>やってはいけないのは<strong>怖くなって<wbr>売る<wbr>こと</strong>。<wbr>積立なら、<wbr>暴落は<strong>むしろ<wbr>買い時</strong>。</p>
 
     <div class="card">
-      <h3 class="cardtitle">🍎 りんごで考えてみる</h3>
-      <p class="sub">毎月1,000円ぶん、りんごを買い続けるとします。</p>
+      <h3 class="cardtitle">🍎 りんごで<wbr>考えてみる</h3>
+      <p class="sub">毎月<wbr>1,000円ぶん、<wbr>りんごを<wbr>買い続けるとします。</p>
       <div class="apples">
         <div class="ap"><small>ふだん</small><span class="price">1個 100円</span><span class="got">1,000円で <b>10個</b></span></div>
-        <div class="ap down"><small>暴落！</small><span class="price">1個 50円</span><span class="got">1,000円で <b>20個</b></span><em>同じお金で2倍買える</em></div>
-        <div class="ap up"><small>値段が戻ると</small><span class="price">1個 100円</span><span class="got">暴落中の20個が <b>2,000円</b></span></div>
+        <div class="ap down"><small>暴落！</small><span class="price">1個 50円</span><span class="got">1,000円で <b>20個</b></span><em>同じ<wbr>お金で<wbr>2倍買える</em></div>
+        <div class="ap up"><small>値段が<wbr>戻ると</small><span class="price">1個 100円</span><span class="got">暴落中の<wbr>20個が <b>2,000円</b></span></div>
       </div>
-      <p class="punch">暴落は「安売りセール」。積立を続けていれば、安いときにたくさん買えるので、<strong>値段が戻ったときに大きく増える</strong>。<br>逆に暴落中に売ると、50円で手放して損が確定してしまう。</p>
+      <p class="punch">暴落は<wbr>「安売りセール」。<wbr>積立を<wbr>続けていれば、<wbr>安い<wbr>ときに<wbr>たくさん<wbr>買えるので、<strong>値段が<wbr>戻った<wbr>ときに<wbr>大きく<wbr>増える</strong>。<br>逆に<wbr>暴落中に<wbr>売ると、<wbr>50円で<wbr>手放して<wbr>損が<wbr>確定してしまう。</p>
     </div>
 
-    <h3 class="sechead">実際の暴落では？<span class="nw">（円建て）</span></h3>
+    <h3 class="sechead">実際の<wbr>暴落では？<span class="nw">（円建て）</span></h3>
     <table class="cmp">
-      <thead><tr><th>暴落</th><th>下落</th><th>回復まで<small style="display:block;font-weight:400">底から元の値段に</small></th></tr></thead>
+      <thead><tr><th>暴落</th><th>下落</th><th>回復まで</th></tr></thead>
       <tbody>
         <tr><td><span class="nw">リーマン・ショック</span><span class="nw">（2008年）</span></td><td><span class="nw">オルカン −64%</span><br><span class="nw">S&amp;P500 −58%</span></td><td><span class="nw">約4〜5年</span></td></tr>
-        <tr><td><span class="nw">コロナ・ショック</span><span class="nw">（2020年）</span></td><td><span class="nw">約 −20%</span></td><td><span class="nw">約5か月</span></td></tr>
-        <tr><td><span class="nw">トランプ関税</span><span class="nw">ショック</span><span class="nw">（2025年）</span></td><td><span class="nw">−11〜15%</span></td><td><span class="nw">約3か月</span></td></tr>
+        <tr><td><span class="nw">コロナ・ショック</span><span class="nw">（2020年）</span></td><td><span class="nw">約 −20%</span></td><td><span class="nw">約5か<wbr>月</span></td></tr>
+        <tr><td><span class="nw">トランプ関税</span><span class="nw">ショック</span><span class="nw">（2025年）</span></td><td><span class="nw">−11〜15%</span></td><td><span class="nw">約3か<wbr>月</span></td></tr>
       </tbody>
     </table>
+    <p class="note" style="margin:6px 0 0">回復まで<wbr>＝いちばん下がった<wbr>月から、<wbr>暴落前の<wbr>値段に<wbr>戻るまで。</p>
 
     <div class="verdict" style="margin-top:14px">
-      <b><span class="nw">リーマン・ショック直前</span><span class="nw">（2007年10月）から</span><span class="nw">毎月3万円を積み立てた人は？</span></b><br>
-      一時は −40%前後まで下がったものの、そのまま積立を続けていれば<strong>2012年にはプラスに</strong>。
-      いま（元本693万円）は、オルカンで<strong>約3,338万円</strong>、S&amp;P500で<strong>約4,847万円</strong>になっています。暴落中に安く買えた分が、あとで大きく効きました。
+      <b><span class="nw">リーマン・ショック直前</span><span class="nw">（2007年10月）から</span><span class="nw">毎月<wbr>3万円を<wbr>積み立てた<wbr>人は？</span></b><br>
+      一時は<wbr> −40%前後まで<wbr>下がった<wbr>ものの、<wbr>そのまま<wbr>積立を<wbr>続けていれば<strong>2012年には<wbr>プラスに</strong>。<wbr>
+      2026年11月末時点<wbr>（元本690万円）で、<wbr>オルカンは<strong>約3,247万円</strong>、<wbr>S&amp;P500は<strong>約4,729万円</strong>に<wbr>なっています。<wbr>暴落中に<wbr>安く<wbr>買えた<wbr>分が、<wbr>あとで<wbr>大きく<wbr>効きました。
     </div>
 
     <ul class="simple" style="margin-top:14px">
-      <li><strong>売らない</strong>：下がっている時に売ると、損が確定する。</li>
-      <li><strong>積立を止めない</strong>：安く多く買えるチャンスを逃さない。</li>
-      <li><strong>見すぎない</strong>：毎日チェックすると不安になる。アプリは月1回で十分。</li>
+      <li><strong>売らない</strong>：下がっている<wbr>時に<wbr>売ると、<wbr>損が<wbr>確定する。</li>
+      <li><strong>積立を<wbr>止めない</strong>：安く<wbr>多く<wbr>買える<wbr>チャンスを<wbr>逃さない。</li>
+      <li><strong>見すぎない</strong>：毎日<wbr>チェックすると<wbr>不安に<wbr>なる。<wbr>アプリは<wbr>月1回で<wbr>十分。</li>
     </ul>
-    <p class="note">※ 月末の値で計算。2008〜2009年の数字は指数からの推計です（上のシミュレーションと同じデータ）。過去に回復したからといって、将来も必ず回復するとは限りません。生活費や近いうちに使うお金は投資に回さないのが前提です。</p>
+    <p class="note">※ 月末の<wbr>値で<wbr>計算。<wbr>2008〜2009年の<wbr>数字は<wbr>指数からの<wbr>推計です<wbr>（上の<wbr>シミュレーションと<wbr>同じ<wbr>データ）。<wbr>過去に<wbr>回復したからと<wbr>いって、<wbr>将来も<wbr>必ず回復するとは<wbr>限りません。<wbr>生活費や<wbr>近いうちに<wbr>使う<wbr>お金は<wbr>投資に<wbr>回さないのが<wbr>前提です。</p>
   </section>
 
   <section id="what">
-    <h2><span class="num">07</span>オルカンと<span class="nw">S&amp;P500、どっち？</span></h2>
-    <p class="lead">どちらも「たくさんの会社にまとめて投資する」商品。手数料はどちらも年0.1%未満。</p>
+    <h2><span class="num">07</span>オルカンと<span class="nw">S&amp;P500、<wbr>どっち？</span></h2>
+    <p class="lead">どちらも<wbr>「たくさんの<wbr>会社に<wbr>まとめて<wbr>投資する」商品。<wbr>手数料は<wbr>どちらも<wbr>年0.1%未満。</p>
     <table class="cmp">
       <thead><tr><th></th><th>オルカン</th><th>S&amp;P500</th></tr></thead>
       <tbody>
         <tr><th>中身</th><td>世界中の<span class="nw">約3,000社</span></td><td>アメリカの<span class="nw">大企業500社</span></td></tr>
-        <tr><th>特徴</th><td>国の偏りが少なく<span class="nw">安定寄り</span></td><td>過去の伸びは大きいが<span class="nw">アメリカ頼み</span></td></tr>
-        <tr><th>一言で</th><td>迷ったらこれ</td><td>アメリカを信じるなら</td></tr>
+        <tr><th>特徴</th><td>国の<wbr>偏りが<wbr>少なく<span class="nw">安定寄り</span></td><td>過去の<wbr>伸びは<wbr>大きいが<span class="nw">アメリカ頼み</span></td></tr>
+        <tr><th>一言で</th><td>迷ったら<wbr>これ</td><td>アメリカを<wbr>信じるなら</td></tr>
       </tbody>
     </table>
   </section>
 
   <section id="start">
-    <h2><span class="num">08</span>始め方<span class="nw">（スマホで15分）</span></h2>
+    <h2><span class="num">08</span>始め方<span class="nw">（スマホで<wbr>15分）</span></h2>
     <ol class="steps">
-      <li><b>ネット証券で口座をつくる</b><span>SBI証券・楽天証券など。NISAは申し込み時に「NISA口座も開く」にチェック。iDeCoは同じ証券会社で別に申し込む。</span></li>
-      <li><b>つみたて設定をする</b><span>オルカンかS&amp;P500を選び、毎月の金額を入れる。</span></li>
-      <li><b>あとは放置</b><span>下がっても売らない。毎日チェックしない。<a href="#crash">暴落が来ても焦らない</a>。これが一番大事。</span></li>
+      <li><b>ネット証券で<wbr>口座を<wbr>つくる</b><span>SBI証券・楽天証券など。<br>NISAは<wbr>申し込み時に<wbr>「NISA口座も<wbr>開く」に<wbr>チェック。<br>iDeCoは<wbr>同じ<wbr>証券会社で<wbr>別に<wbr>申し込む。</span></li>
+      <li><b>つみたて<wbr>設定を<wbr>する</b><span>オルカンか<wbr>S&amp;P500を<wbr>選び、<wbr>毎月の<wbr>金額を<wbr>入れる。</span></li>
+      <li><b>あとは<wbr>放置</b><span>下がっても<wbr>売らない。<wbr>毎日<wbr>チェックしない。<br><a href="#crash">暴落が<wbr>来ても<wbr>焦らない</a>。<wbr>これが<wbr>一番<wbr>大事。</span></li>
     </ol>
   </section>
 </main>
 
 <footer><div class="wrap">
-  本ページは一般的な情報提供を目的としたもので、特定の金融商品の購入をすすめるものではありません。制度の内容は変わることがあります。投資の判断はご自身でお願いします。<br>
-  データ出典：三菱UFJアセットマネジメント（基準価額）、MSCI（MSCI ACWI指数）、Robert Shiller氏の公開データ（S&amp;P500）、FRED（ドル円）。<br><br><a href="/">お金の超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
+  本ページは<wbr>一般的な<wbr>情報提供を<wbr>目的とした<wbr>もので、<wbr>特定の<wbr>金融商品の<wbr>購入を<wbr>すすめる<wbr>ものではありません。<wbr>制度の<wbr>内容は<wbr>変わる<wbr>ことがあります。<wbr>投資の<wbr>判断は<wbr>ご自身で<wbr>お願いします。<br>
+  データ出典：三菱UFJアセットマネジメント<wbr>（基準価額）、<wbr>MSCI<wbr>（MSCI ACWI指数）、<wbr>Robert Shiller氏の<wbr>公開データ<wbr>（S&amp;P500）、<wbr>FRED<wbr>（ドル円）。<br><br><a href="/">お金の<wbr>超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
 </div></footer>
 
 <script>
@@ -489,8 +493,16 @@ const cWork = document.getElementById("c-work"), cIncome = document.getElementBy
       cPay = document.getElementById("c-pay"), cAge = document.getElementById("c-age");
 const incomes = []; for (let v=200; v<=1000; v+=50) incomes.push(v); for (let v=1100; v<=1500; v+=100) incomes.push(v);
 fill(cIncome, incomes.map(v=>[v*1e4, v.toLocaleString("ja-JP")+"万円"]), 5000000);
-const ages = []; for (let a=20; a<=59; a++) ages.push([a, a+"歳"]);
+const ages = []; for (let a=20; a<=69; a++) ages.push([a, a+"歳"]);
 fill(cAge, ages, 30);
+const cEnd = document.getElementById("c-end");
+function fillEnd(){
+  const age = +cAge.value, cur = +cEnd.value || 65;
+  const list = [60,65,70].filter(e => e > age);
+  fill(cEnd, list.map(e=>[e, e+"歳"]));
+  cEnd.value = list.includes(cur) ? cur : list[list.length-1];
+}
+fillEnd();
 function fillPays(){
   const cap = CAP[cWork.value], cur = +cPay.value || 20000;
   const list = PAYS.filter(p => p <= cap);
@@ -501,7 +513,7 @@ function calcIdeco(){
   const work = cWork.value, gross = +cIncome.value, pay = +cPay.value, age = +cAge.value;
   document.getElementById("c-income-label").textContent = work==="self" ? "所得（売上−経費）" : "年収";
   cIncome.disabled = work==="home";
-  const annual = pay*12, years = 60 - age;
+  const end = +cEnd.value, annual = pay*12, years = end - age;
   let save = 0, bd = "";
   if (work !== "home") {
     const a = taxes(gross, work, 0), b = taxes(gross, work, annual);
@@ -513,13 +525,14 @@ function calcIdeco(){
   }
   document.getElementById("c-year").textContent = work==="home" ? "0円" : "約" + yen1(save);
   document.getElementById("c-breakdown").textContent = bd;
-  document.getElementById("c-total-label").textContent = `60歳まで${years}年続けると（安くなる税金の合計）`;
+  document.getElementById("c-total-label").textContent = `${end}歳まで${years}年続けると（安くなる税金の合計）`;
   document.getElementById("c-total").textContent = work==="home" ? "0円" : "約" + yen(save*years);
   document.getElementById("c-annual").textContent = yen1(annual);
-  document.getElementById("c-lock").innerHTML = `🔒 そのかわり、入れたお金 <strong>${yen(annual*years)}</strong>（＋運用で増えた分）は、<strong class="nw">60歳まで引き出せません</strong>。` + (work==="home" ? "<br>※ 専業主婦・主夫でも、運用で増えた分が非課税になるメリットはあります。" : "");
+  document.getElementById("c-lock").innerHTML = `🔒 そのかわり、入れたお金 <strong>${yen(annual*years)}</strong>（＋運用で増えた分）は、<strong class="nw">${end>60?`${end}歳で掛金をやめるまで`:"60歳まで"}</strong>引き出せません。` + (work==="home" ? "<br>※ 専業主婦・主夫でも、運用で増えた分が非課税になるメリットはあります。" : "");
 }
 cWork.addEventListener("change", ()=>{ fillPays(); calcIdeco(); });
-[cIncome, cPay, cAge].forEach(s => s.addEventListener("change", calcIdeco));
+cAge.addEventListener("change", ()=>{ fillEnd(); calcIdeco(); });
+[cIncome, cPay, cEnd].forEach(s => s.addEventListener("change", calcIdeco));
 cPay.value = 20000; fillPays(); calcIdeco();
 
 /* ---------- 積立シミュレーション ---------- */
@@ -572,7 +585,7 @@ function draw(pts){
   if (lastEst >= 0) {
     const xe = pts.length===1 ? W-m.r : x(lastEst+ (lastEst < pts.length-1 ? 0.5 : 0));
     svg.appendChild(el("rect",{x:m.l,y:m.t,width:Math.max(0,xe-m.l),height:ih,fill:"var(--grid)","fill-opacity":.7}));
-    if (xe-m.l > 70) { const t=el("text",{x:m.l+6,y:m.t+14}); t.textContent="指数からの推計"; svg.appendChild(t); }
+    if (xe-m.l > 70) { const t=el("text",{x:m.l+6,y:m.t+14}); t.textContent="ファンドができる前"; svg.appendChild(t); }
   }
   for(let k=0;k<=4;k++){
     const v=ymax*k/4, yy=y(v);
@@ -604,7 +617,7 @@ function draw(pts){
     const p=pts[i], px=x(i);
     cross.setAttribute("x1",px); cross.setAttribute("x2",px); cross.setAttribute("visibility","visible");
     dot.setAttribute("cx",px); dot.setAttribute("cy",y(p.value)); dot.setAttribute("visibility","visible");
-    tip.innerHTML = `<b>${ym(p.m)}</b>${p.est?"（推計）":""}<br><span class="sw" style="background:var(--accent)"></span>評価額 ${yen(p.value)}<br><span class="sw" style="background:var(--principal)"></span>元本 ${yen(p.principal)}<br>${p.value>=p.principal?"＋":""}${yen(p.value-p.principal)}（${((p.value/p.principal-1)*100).toFixed(0)}%）`;
+    tip.innerHTML = `<b>${ym(p.m)}</b>${p.est?"（指数から計算）":""}<br><span class="sw" style="background:var(--accent)"></span>評価額 ${yen(p.value)}<br><span class="sw" style="background:var(--principal)"></span>元本 ${yen(p.principal)}<br>${p.value>=p.principal?"＋":""}${yen(p.value-p.principal)}（${((p.value/p.principal-1)*100).toFixed(0)}%）`;
     tip.style.display="block";
     const left = px/W*r.width, tw = tip.offsetWidth;
     tip.style.left = Math.min(Math.max(0,left-tw/2), r.width-tw)+"px";
