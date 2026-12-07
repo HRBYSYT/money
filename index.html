@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#7B2C3A">
 <title>お金の超入門｜NISA・iDeCo・ふるさと納税を3分で｜HRBY Tools</title>
 <meta name="description" content="NISA・iDeCo・ふるさと納税など、知っておくと得するお金の制度を、知らない人向けに大事なことだけ短く解説します。">
 <link rel="canonical" href="https://money.hrby.jp.net/">
@@ -18,12 +18,12 @@
 <meta property="og:locale" content="ja_JP">
 <style>
   :root {
-    --bg: #0b0b0d; --surface: #141417; --surface-2: #1b1b1f;
-    --border: rgba(255,255,255,.07); --border-strong: rgba(255,255,255,.14);
-    --text: #f2f2f5; --body: #c4c4cc; --muted: #8d8d96; --faint: #5c5c64;
-    --accent: #0a84ff; --accent-soft: rgba(10,132,255,.14);
-    --radius: 16px; --radius-sm: 10px;
-    color-scheme: dark;
+    --bg: #EFECE6; --surface: #FCFBF7; --surface-2: #F6F3EC;
+    --border: #e7e5e4; --border-strong: #d6d3d1;
+    --text: #292524; --body: #44403c; --muted: #78716c; --faint: #a8a29e;
+    --accent: #7B2C3A; --accent-soft: rgba(123,44,58,.07); --gold: #F2B84B;
+    --radius: 16px; --radius-sm: 12px;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -36,38 +36,38 @@
   a { color: var(--accent); }
   .wrap { max-width: 880px; margin: 0 auto; }
   .site-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 16px; border-bottom: 1px solid var(--border); }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--accent); text-decoration: none; font-weight: 700; font-size: 16px; letter-spacing: .04em; }
   .brand img { width: 28px; height: 28px; border-radius: 7px; }
   .site-head nav a { color: var(--muted); text-decoration: none; font-size: 13px; padding: 8px 10px; border-radius: 8px; }
-  .site-head nav a:hover { color: var(--text); background: var(--surface-2); }
+  .site-head nav a:hover { color: var(--accent); background: var(--surface); }
   .hero { padding: 56px 0 40px; }
-  .hero .kicker { color: var(--accent); font-weight: 700; font-size: 14px; margin: 0 0 6px; }
-  .hero h1 { color: var(--text); font-size: clamp(26px, 6.1vw, 40px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
+  .hero .kicker { color: #b07a12; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+  .hero h1 { color: var(--accent); font-size: clamp(26px, 6.1vw, 40px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 700; }
   .hero p { margin: 0; max-width: 560px; color: var(--muted); font-size: 16px; }
-  h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; margin: 48px 0 14px; color: var(--muted); }
+  h2 { font-size: 17px; font-weight: 700; margin: 48px 0 14px; color: var(--text); padding-left: 10px; border-left: 4px solid var(--accent); line-height: 1.4; }
   .app {
     display: block; background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface);
-    border: 1px solid var(--border-strong); border-radius: var(--radius);
-    padding: 22px; text-decoration: none; transition: border-color .15s;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; text-decoration: none; transition: border-color .15s, box-shadow .15s; box-shadow: 0 2px 8px rgba(68,64,60,.06);
   }
-  .app:hover { border-color: rgba(10,132,255,.5); }
+  .app:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(123,44,58,.12); }
   .app b { display: block; color: var(--text); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
   .app span { display: block; color: var(--muted); font-size: 14px; line-height: 1.7; }
   .app .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .app .tags i { font-style: normal; font-size: 12px; color: var(--body); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+  .app .tags i { font-style: normal; font-size: 12px; color: var(--body); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
   .app .go { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 12px; }
   .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   @media (min-width: 720px) { .posts { grid-template-columns: 1fr 1fr; } }
   .posts li > * { display: block; height: 100%; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: 14.5px; line-height: 1.6; }
-  .posts a:hover { border-color: var(--border-strong); background: var(--surface-2); }
-  .posts .soon { color: var(--muted); border-style: dashed; }
+  .posts a:hover { border-color: var(--accent); }
+  .posts .soon { color: var(--muted); border-style: dashed; border-color: var(--border-strong); background: transparent; }
   .posts small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
   .about { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
   .about p { margin: 0 0 10px; } .about p:last-child { margin: 0; }
-  .site-footer { margin-top: 64px; padding: 24px 0 8px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 12.5px; color: var(--faint); }
+  .site-footer { margin-top: 64px; padding: 24px 0 8px; border-top: 1px solid var(--border-strong); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-size: 12.5px; color: var(--faint); }
   .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -10px; }
   .site-footer nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
-  .site-footer nav a:hover { color: var(--text); background: var(--surface-2); }
+  .site-footer nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 519px) { .site-footer { flex-direction: column-reverse; align-items: flex-start; } }
 </style>
 </head>
