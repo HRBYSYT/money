@@ -116,6 +116,41 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
   table.cmp th,table.cmp td{padding:10px 8px}
 }
 </style>
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.duo .box{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card)}
+.duo .box.plus{border-top:5px solid var(--accent)}
+.duo .box.minus{border-top:5px solid var(--principal)}
+.duo .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.duo .plus .tag{background:var(--accent);color:#fff}
+.duo .minus .tag{background:#e7e5e4;color:var(--body)}
+.duo .box strong{display:block;font-size:19px;line-height:1.45;margin-bottom:6px}
+.duo .box p{margin:0;font-size:14px}
+.calc h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.calc .sub{margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.controls.four{grid-template-columns:repeat(4,1fr)}
+.saving{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:6px 0 10px}
+.saving .hero-num{background:var(--accent);color:#fff;border-radius:14px;padding:16px 18px}
+.saving .hero-num small{display:block;font-size:13px;opacity:.85}
+.saving .hero-num strong{display:block;color:#fff;font-size:clamp(30px,7vw,40px);line-height:1.2;font-variant-numeric:tabular-nums}
+.saving .hero-num span{font-size:13px;opacity:.9}
+.saving .side{display:grid;gap:8px}
+.saving .side div{background:var(--card2);border-radius:12px;padding:10px 14px}
+.saving .side small{display:block;font-size:12.5px;color:var(--ink2)}
+.saving .side b{font-size:20px;font-variant-numeric:tabular-nums}
+.lockline{font-size:14px;background:var(--card2);border-radius:12px;padding:12px 16px;border-left:4px solid var(--principal)}
+.limits td:last-child{white-space:nowrap;font-weight:700;color:var(--ink)}
+.limits td small{display:block;font-weight:400;color:var(--ink2);font-size:12px;white-space:normal}
+.calc .controls .age{}
+@media (max-width:620px){.calc .controls .age{grid-column:1/-1}}
+.legend{flex-wrap:wrap;gap:2px 14px}
+.legend span{white-space:nowrap}
+.datenote{font-size:12.5px;color:var(--ink2);margin:-6px 0 12px;min-height:1em}
+@media (max-width:620px){
+  .duo,.saving{grid-template-columns:1fr}
+  .controls.four{grid-template-columns:1fr 1fr}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -127,10 +162,10 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
   <div class="hero">
     <p class="kicker">投資ゼロの人のための</p>
     <h1>3分でわかる<br>NISA と iDeCo</h1>
-    <p>どちらも「国が用意した、税金がおトクになる口座」です。<br>大事なのはこの3つだけ。</p>
+    <p>どちらも「国が用意した、税金がおトクになる仕組み」です。<br>大事なのはこの3つだけ。</p>
     <ul class="points">
-      <li><b>税金 0円</b><span>普通は利益の約20%が税金。NISAならゼロ。</span></li>
-      <li><b>毎月コツコツ</b><span>月1万円でもOK。自動で積み立てるだけ。</span></li>
+      <li><b>税金がおトク</b><span>NISAは増えた分が非課税。iDeCoは今の税金も安くなる。</span></li>
+      <li><b>毎月コツコツ</b><span>少額からOK。自動で積み立てるだけ。</span></li>
       <li><b>中身は1本</b><span>迷ったら全世界株（オルカン）かS&amp;P500。</span></li>
     </ul>
   </div>
@@ -152,61 +187,111 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 
   <section id="ideco">
     <h2><span class="num">02</span>iDeCo（イデコ）</h2>
-    <p class="lead">自分でつくる年金。入れたお金の分だけ<strong>今の税金（所得税・住民税）が安くなる</strong>。</p>
-    <div class="facts">
-      <div class="fact"><small>最大のメリット</small><strong>掛金が全額 所得控除</strong></div>
-      <div class="fact"><small>最大のデメリット</small><strong>60歳まで引き出せない</strong></div>
+    <p class="lead">自分でつくる年金。入れたお金が<strong>全額「所得控除」</strong>になり、<strong>毎年の所得税・住民税が安くなる</strong>。</p>
+
+    <div class="duo">
+      <div class="box plus">
+        <span class="tag">いちばんのメリット</span>
+        <strong>入れるだけで、毎年の税金が安くなる</strong>
+        <p>掛金がまるごと所得から引かれるので、所得税と住民税が下がる。増えた分も非課税。受け取るときも控除がある。</p>
+      </div>
+      <div class="box minus">
+        <span class="tag">そのかわり</span>
+        <strong>年金なので、原則60歳まで引き出せない</strong>
+        <p>途中で「やっぱり使いたい」はできない。生活費とは別の、老後のためのお金で。</p>
+      </div>
     </div>
-    <ul class="simple">
-      <li>年収500万円の会社員が月2万円入れると、税金が<strong>年およそ4.8万円</strong>安くなるイメージ（所得税10%＋住民税10%で計算）。</li>
-      <li>月の上限は働き方で違う。2026年12月分の掛金から引き上げられた（会社員は最大月6.2万円、自営業は月7.5万円）。専業主婦・主夫は月2.3万円のまま。</li>
+
+    <div class="card calc" id="ideco-calc">
+      <h3>あなたの場合、税金はいくら安くなる？</h3>
+      <p class="sub">働き方・年収・掛金・年齢を選ぶと、ざっくり計算します。</p>
+      <div class="controls">
+        <div class="full" style="grid-column:1/-1">
+          <label for="c-work">働き方</label>
+          <select id="c-work">
+            <option value="emp" selected>会社員（企業年金なし）</option>
+            <option value="empdc">会社員（企業年金あり）・公務員</option>
+            <option value="self">自営業・フリーランス</option>
+            <option value="home">専業主婦・主夫</option>
+          </select>
+        </div>
+        <div><label for="c-income" id="c-income-label">年収</label><select id="c-income"></select></div>
+        <div><label for="c-pay">毎月の掛金</label><select id="c-pay"></select></div>
+        <div class="age"><label for="c-age">今の年齢</label><select id="c-age"></select></div>
+      </div>
+      <div class="saving" aria-live="polite">
+        <div class="hero-num"><small>1年で安くなる税金</small><strong id="c-year">—</strong><span id="c-breakdown"></span></div>
+        <div class="side">
+          <div><small id="c-total-label">60歳まで続けると</small><b id="c-total">—</b></div>
+          <div><small>1年で入れるお金</small><b id="c-annual">—</b></div>
+        </div>
+      </div>
+      <div class="lockline" id="c-lock"></div>
+      <details>
+        <summary>計算の前提</summary>
+        <p class="note">2026年分の税制（給与所得控除・基礎控除）で概算。社会保険料は年収（自営業は所得）の15%と仮定し、扶養・住宅ローンなどほかの控除はないものとしています。所得税は復興特別所得税（2.1%）込み、住民税は所得割10%。実際の金額は人によって変わるので目安として使ってください。</p>
+      </details>
+    </div>
+
+    <h3 style="margin:28px 0 8px;font-size:17px;color:var(--ink)">掛金の上限（月額・2026年12月分から）</h3>
+    <table class="cmp limits">
+      <thead><tr><th>働き方</th><th>上限</th></tr></thead>
+      <tbody>
+        <tr><td>自営業・フリーランス<small>国民年金基金・付加保険料と合わせて</small></td><td>7.5万円</td></tr>
+        <tr><td>会社員（企業年金なし）</td><td>6.2万円</td></tr>
+        <tr><td>会社員（企業年金あり）<small>企業型DC・DBなど会社の掛金を引いた残り</small></td><td>6.2万円 − 会社の掛金</td></tr>
+        <tr><td>公務員<small>共済の掛金相当額を引いた残り（所属先で確認）</small></td><td>6.2万円 − 共済の分</td></tr>
+        <tr><td>専業主婦・主夫</td><td>2.3万円</td></tr>
+      </tbody>
+    </table>
+    <ul class="simple" style="margin-top:12px">
+      <li>掛金は月5,000円から、1,000円単位で決められる。</li>
       <li>口座の管理手数料が毎月かかる（月171円〜）。</li>
     </ul>
-    <p class="note">※ 上限額は企業年金の有無などで変わります。正確な金額は国民年金基金連合会や証券会社のサイトで確認してください。</p>
+    <p class="note">※ 引き上げは2026年12月分の掛金（2027年1月の引き落とし）から。正確な上限は国民年金基金連合会や加入先の金融機関で確認してください。</p>
   </section>
 
   <section id="compare">
-    <h2><span class="num">03</span>どっちをやればいい？</h2>
-    <p class="lead">結論：<strong>まずNISA</strong>。余裕が出たらiDeCoを足す。</p>
+    <h2><span class="num">03</span>NISA と iDeCo の違い</h2>
+    <p class="lead">どちらか一方でも、両方でもOK。違いはここだけ。</p>
     <table class="cmp">
       <thead><tr><th></th><th>NISA</th><th>iDeCo</th></tr></thead>
       <tbody>
-        <tr><th>増えた分の税金</th><td>0円</td><td>0円（受け取るときに課税あり）</td></tr>
-        <tr><th>入れた時の節税</th><td>なし</td><td><strong>あり</strong></td></tr>
-        <tr><th>引き出し</th><td><strong>いつでも</strong></td><td>原則60歳から</td></tr>
-        <tr><th>向いている人</th><td>みんな</td><td>老後資金を別で確保したい会社員・自営業</td></tr>
+        <tr><th>入れた時の節税</th><td>なし</td><td><strong>あり（全額 所得控除）</strong></td></tr>
+        <tr><th>増えた分の税金</th><td>0円</td><td>0円</td></tr>
+        <tr><th>受け取る時</th><td>税金なし</td><td>控除あり（それを超えると課税）</td></tr>
+        <tr><th>引き出し</th><td>いつでも</td><td>原則60歳から</td></tr>
+        <tr><th>月の上限</th><td>30万円（年360万円）</td><td>2.3万〜7.5万円（働き方による）</td></tr>
       </tbody>
     </table>
-    <div class="verdict">結婚・家・子どもなど、途中でお金が必要になる可能性があるなら、自由に引き出せる<strong>NISAが先</strong>です。</div>
   </section>
 
   <section id="sim">
     <h2><span class="num">04</span>もし、あの時から始めていたら？</h2>
-    <p class="lead">実際の基準価額で計算します。「いつから」「毎月いくら」を変えてみてください。</p>
+    <p class="lead">実際のデータで計算します。「いつから」「毎月いくら」を変えてみてください。</p>
     <div class="card">
-      <div class="controls">
-        <div class="full">
+      <div class="controls four">
+        <div class="full" style="grid-column:1/-1">
           <label>買うもの</label>
           <div class="seg" role="group" aria-label="ファンド">
             <button type="button" data-fund="acwi" aria-pressed="true">オルカン</button>
             <button type="button" data-fund="sp500" aria-pressed="false">S&amp;P500</button>
           </div>
         </div>
-        <div>
-          <label for="start">いつから</label>
-          <select id="start"></select>
-        </div>
-        <div>
-          <label for="amount">毎月いくら</label>
+        <div><label for="s-year">何年</label><select id="s-year"></select></div>
+        <div><label for="s-month">何月から</label><select id="s-month"></select></div>
+        <div style="grid-column:span 2"><label for="amount">毎月いくら</label>
           <select id="amount">
             <option value="5000">5,000円</option>
             <option value="10000">1万円</option>
+            <option value="20000">2万円</option>
             <option value="30000" selected>3万円</option>
             <option value="50000">5万円</option>
             <option value="100000">10万円</option>
           </select>
         </div>
       </div>
+      <p class="datenote" id="datenote"></p>
 
       <div class="result" aria-live="polite">
         <div class="big"><small id="r-label">今の評価額</small><strong id="r-value">—</strong></div>
@@ -214,7 +299,7 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
         <div class="gain"><small>増えたお金</small><strong id="r-gain">—</strong></div>
       </div>
 
-      <div class="legend"><span><i style="background:var(--accent)"></i>評価額</span><span><i style="background:var(--principal)"></i>入れたお金（元本）</span></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>評価額</span><span><i style="background:var(--principal)"></i>入れたお金（元本）</span><span><i style="background:var(--grid);height:10px"></i>指数からの推計</span></div>
       <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
 
       <div class="taxline" id="taxline"></div>
@@ -223,10 +308,10 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 
       <details>
         <summary>計算方法とデータ</summary>
-        <p class="note">eMAXIS Slim 全世界株式（オール・カントリー）／ eMAXIS Slim 米国株式（S&amp;P500）の「基準価額（分配金再投資）」を、三菱UFJアセットマネジメント公表のデータから取得。毎月、その月の最終営業日の基準価額で決めた金額を買い、<span id="asof"></span>の基準価額で評価しています。信託報酬は基準価額に反映済み。手数料・税金は考慮していません。</p>
+        <p class="note">ファンドができてから（S&amp;P500は2018年7月、オルカンは2018年10月）は、eMAXIS Slim 米国株式（S&amp;P500）／ eMAXIS Slim 全世界株式（オール・カントリー）の「基準価額（分配金再投資）」を三菱UFJアセットマネジメントの公表データから使用。それより前は指数から推計しています（S&amp;P500：配当込みのS&amp;P500指数〔Shiller氏の月次データ〕、オルカン：MSCI ACWI 配当込み指数〔MSCI公表〕を、ドル円の月平均レートで円に換算し、ファンド設定時の基準価額につなげたもの）。推計期間は信託報酬を引いていません。毎月その月の基準価額で決めた金額を買い、<span id="asof"></span>の基準価額で評価。手数料・税金は考慮していません。</p>
       </details>
     </div>
-    <div class="warn">⚠ 過去の成績は将来を約束しません。株価は下がる年もあり、元本割れすることもあります。2020年3月（コロナ）や2022年のように一時的に大きく下がった時期も、グラフで確認できます。</div>
+    <div class="warn">⚠ 過去の成績は将来を約束しません。2000年代はじめ（ITバブル崩壊）や2008年（リーマン・ショック）のように、何年も元本割れが続いた時期もあります。グラフで確認できます。</div>
   </section>
 
   <section id="what">
@@ -245,8 +330,8 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
   <section id="start">
     <h2><span class="num">06</span>始め方（スマホで15分）</h2>
     <ol class="steps">
-      <li><b>ネット証券で口座をつくる</b><span>SBI証券・楽天証券など。申し込み時に「NISA口座も開く」にチェック。</span></li>
-      <li><b>つみたて設定をする</b><span>「つみたて投資枠」でオルカンかS&amp;P500を選び、毎月の金額を入れる。</span></li>
+      <li><b>ネット証券で口座をつくる</b><span>SBI証券・楽天証券など。NISAは申し込み時に「NISA口座も開く」にチェック。iDeCoは同じ証券会社で別に申し込む。</span></li>
+      <li><b>つみたて設定をする</b><span>オルカンかS&amp;P500を選び、毎月の金額を入れる。</span></li>
       <li><b>あとは放置</b><span>下がっても売らない。毎日チェックしない。これが一番大事。</span></li>
     </ol>
   </section>
@@ -254,81 +339,159 @@ footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offs
 
 <footer><div class="wrap">
   本ページは一般的な情報提供を目的としたもので、特定の金融商品の購入をすすめるものではありません。制度の内容は変わることがあります。投資の判断はご自身でお願いします。<br>
-  データ出典：三菱UFJアセットマネジメント（基準価額）。<br><br><a href="/">お金の超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
+  データ出典：三菱UFJアセットマネジメント（基準価額）、MSCI（MSCI ACWI指数）、Robert Shiller氏の公開データ（S&amp;P500）、FRED（ドル円）。<br><br><a href="/">お金の超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
 </div></footer>
 
 <script>
-const DATA = {"acwi":{"months":["2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[10000,10271,9254,9848,10387,10429,10868,10142,10521,10758,10194,10556,10999,11361,11736,11667,10793,9170,10020,10431,10691,11032,11836,11401,11175,12431,12788,13130,13583,14347,14899,15100,15458,15483,15819,15544,16530,16366,16971,15900,15771,17283,16561,16553,16241,16758,16909,16016,17321,17017,16024,16696,17131,17078,17474,18280,19676,20006,20264,19813,19168,20589,20899,22062,23162,24097,24470,24994,26442,25027,24551,24913,26623,26586,27686,27705,26392,25579,24519,26263,27500,28978,29225,30410,32308,32705,33365,33732,34542,32176,35897,37737,38017,37521,38905,37791,37716,36180,37156],"last":"2026/12/04"},"sp500":{"months":["2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[10330,10714,11016,10121,10368,9231,9770,10372,10484,10989,10259,10619,11035,10515,10808,11227,11711,12047,12168,11089,9738,10714,11130,11252,11626,12669,12113,11892,13000,13288,13641,14043,15142,15861,15975,16444,16777,17277,16951,18163,18432,19204,17837,17684,19683,18851,18669,18301,19236,19417,18548,20365,19380,18035,18524,19213,19167,19670,20875,22664,22984,23519,22940,22238,23926,24281,26026,27391,28559,28832,29510,31789,29851,29198,29562,32262,32695,34182,33955,31801,30280,28788,30919,32527,34608,34812,36175,38371,38984,39535,39183,39424,37183,41982,44260,44399,43950,45408,44450,44816,42928,43969],"last":"2026/12/04"}};
+const DATA = {"acwi":{"months":["2000-12","2001-01","2001-02","2001-03","2001-04","2001-05","2001-06","2001-07","2001-08","2001-09","2001-10","2001-11","2001-12","2002-01","2002-02","2002-03","2002-04","2002-05","2002-06","2002-07","2002-08","2002-09","2002-10","2002-11","2002-12","2003-01","2003-02","2003-03","2003-04","2003-05","2003-06","2003-07","2003-08","2003-09","2003-10","2003-11","2003-12","2004-01","2004-02","2004-03","2004-04","2004-05","2004-06","2004-07","2004-08","2004-09","2004-10","2004-11","2004-12","2005-01","2005-02","2005-03","2005-04","2005-05","2005-06","2005-07","2005-08","2005-09","2005-10","2005-11","2005-12","2006-01","2006-02","2006-03","2006-04","2006-05","2006-06","2006-07","2006-08","2006-09","2006-10","2006-11","2006-12","2007-01","2007-02","2007-03","2007-04","2007-05","2007-06","2007-07","2007-08","2007-09","2007-10","2007-11","2007-12","2008-01","2008-02","2008-03","2008-04","2008-05","2008-06","2008-07","2008-08","2008-09","2008-10","2008-11","2008-12","2009-01","2009-02","2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[4210.1,4487.7,4093.8,3989.8,4358.5,4237.6,4126.2,4131.6,3841.2,3410.1,3565.5,3813.4,4011.4,4056.2,4054.4,4154.2,4012.1,3880.3,3553.1,3112.1,3147.9,2850.7,3131.3,3240.2,3091.9,2925.1,2885.3,2857.2,3142.1,3252.7,3340.7,3424.4,3503.5,3410.0,3448.8,3490.4,3661.7,3672.7,3754.7,3796.5,3677.9,3862.8,3842.2,3721.1,3769.3,3842.6,3889.7,3947.7,4065.7,3961.4,4162.3,4082.6,4066.1,4118.9,4244.5,4531.3,4510.7,4673.0,4695.6,5018.4,5142.2,5259.3,5360.0,5445.7,5617.0,5149.5,5280.6,5369.6,5516.3,5642.7,5924.0,6025.3,6159.8,6386.8,6356.2,6309.1,6683.2,6988.4,7078.4,6897.9,6613.6,6867.7,7186.7,6584.8,6592.6,5803.3,5777.2,5358.8,5765.6,5951.6,5596.7,5448.1,5455.9,4652.4,3499.2,3171.2,3093.3,2793.2,2597.8,2961.3,3346.9,3595.7,3574.5,3798.7,3956.6,3980.2,3879.7,3990.1,4103.9,3976.8,3984.9,4268.4,4404.6,3923.8,3754.7,3912.4,3683.8,3988.2,4003.6,3952.4,4283.9,4313.9,4434.8,4382.6,4647.4,4435.4,4327.8,4194.7,3776.6,3412.5,3770.6,3701.4,3705.3,3878.7,4153.6,4394.1,4280.0,3820.2,3991.2,4026.4,4101.2,4200.6,4219.4,4382.5,4634.4,5152.7,5380.0,5582.5,5923.1,6097.8,5703.5,6126.4,5886.7,6279.3,6436.8,6681.8,7027.1,6765.7,6980.7,7026.4,7101.5,7204.1,7360.6,7248.3,7496.1,7568.8,7664.7,8389.7,8441.7,8235.0,8731.0,8714.0,8900.9,8985.2,8985.7,9033.9,8393.7,7901.7,8514.8,8627.1,8401.9,7673.9,7388.3,7819.3,7697.2,7657.4,7366.5,7599.4,7408.9,7494.5,7520.9,7908.9,8642.6,8792.8,8885.1,8994.2,8905.8,9280.5,9212.2,9598.0,9412.8,9677.6,10069.2,10255.5,10432.0,10818.6,10093.1,9701.1,9942.4,10142.7,10122.3,10565.6,10598.5,10750.2,10000,10271,9254,9848,10387,10429,10868,10142,10521,10758,10194,10556,10999,11361,11736,11667,10793,9170,10020,10431,10691,11032,11836,11401,11175,12431,12788,13130,13583,14347,14899,15100,15458,15483,15819,15544,16530,16366,16971,15900,15771,17283,16561,16553,16241,16758,16909,16016,17321,17017,16024,16696,17131,17078,17474,18280,19676,20006,20264,19813,19168,20589,20899,22062,23162,24097,24470,24994,26442,25027,24551,24913,26623,26586,27686,27705,26392,25579,24519,26263,27500,28978,29225,30410,32308,32705,33365,33732,34542,32176,35897,37737,38017,37521,38905,37791,37716,36180,37156],"realFrom":"2018-10","last":"2026/12/04"},"sp500":{"months":["2000-01","2000-02","2000-03","2000-04","2000-05","2000-06","2000-07","2000-08","2000-09","2000-10","2000-11","2000-12","2001-01","2001-02","2001-03","2001-04","2001-05","2001-06","2001-07","2001-08","2001-09","2001-10","2001-11","2001-12","2002-01","2002-02","2002-03","2002-04","2002-05","2002-06","2002-07","2002-08","2002-09","2002-10","2002-11","2002-12","2003-01","2003-02","2003-03","2003-04","2003-05","2003-06","2003-07","2003-08","2003-09","2003-10","2003-11","2003-12","2004-01","2004-02","2004-03","2004-04","2004-05","2004-06","2004-07","2004-08","2004-09","2004-10","2004-11","2004-12","2005-01","2005-02","2005-03","2005-04","2005-05","2005-06","2005-07","2005-08","2005-09","2005-10","2005-11","2005-12","2006-01","2006-02","2006-03","2006-04","2006-05","2006-06","2006-07","2006-08","2006-09","2006-10","2006-11","2006-12","2007-01","2007-02","2007-03","2007-04","2007-05","2007-06","2007-07","2007-08","2007-09","2007-10","2007-11","2007-12","2008-01","2008-02","2008-03","2008-04","2008-05","2008-06","2008-07","2008-08","2008-09","2008-10","2008-11","2008-12","2009-01","2009-02","2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"nav":[3509.3,3555.4,3591.4,3619.3,3606.2,3644.9,3748.1,3778.7,3694.9,3554.9,3545.8,3528.7,3685.7,3593.4,3415.3,3494.6,3674.5,3603.9,3569.6,3408.6,2956.6,3123.8,3307.4,3498.1,3626.8,3530.5,3633.6,3498.2,3285.2,3015.3,2573.2,2626.6,2545.5,2569.4,2688.8,2667.2,2594.1,2438.4,2456.8,2613.0,2693.8,2870.8,2896.9,2891.3,2885.6,2808.2,2834.0,2882.3,2983.4,3028.3,3031.5,3036.6,3083.6,3093.6,3025.9,3004.3,3083.9,3050.5,3076.1,3133.2,3077.0,3177.3,3178.6,3159.3,3183.7,3318.8,3478.5,3447.3,3476.8,3496.1,3748.1,3828.8,3787.0,3864.6,3902.7,3927.0,3718.4,3711.6,3775.6,3867.5,4009.5,4204.0,4241.6,4332.9,4479.2,4552.9,4320.7,4565.6,4793.6,4886.5,4863.6,4479.7,4550.7,4720.4,4307.7,4415.1,3952.4,3862.2,3540.4,3761.0,3920.6,3846.1,3610.2,3773.0,3498.6,2618.9,2321.7,2177.7,2126.6,2045.5,2031.6,2306.7,2403.6,2471.6,2444.9,2658.1,2649.9,2686.5,2709.2,2790.6,2864.6,2752.2,2934.4,3146.5,2914.5,2775.6,2670.3,2627.9,2684.2,2719.6,2814.3,2947.9,3023.9,3115.9,3048.0,3174.2,3116.4,2976.4,3023.6,2631.3,2604.9,2678.2,2758.2,2809.8,2912.7,3093.4,3344.7,3294.3,3130.2,3080.6,3155.4,3252.3,3327.0,3357.2,3345.3,3534.6,3917.3,4186.2,4382.0,4586.0,4950.9,4717.0,4992.7,4912.0,5041.7,5073.8,5393.8,5661.2,5732.8,5635.2,5800.8,5819.4,5869.1,6074.0,6145.5,6191.8,6576.3,6438.2,7326.8,7565.0,7413.9,7656.5,7766.4,7777.1,7938.0,8094.6,8061.6,7846.6,7319.1,7628.8,8022.4,7868.7,7157.3,6900.6,7231.9,7214.1,7146.0,6990.2,7141.3,7022.2,7029.1,7139.5,7540.7,8384.4,8422.5,8492.1,8641.1,8412.0,8721.7,8771.6,8978.3,8793.3,9016.0,9441.5,9583.5,9870.6,10160.9,9609.5,9444.5,9428.4,9794.9,10036.2,10330,10714,11016,10121,10368,9231,9770,10372,10484,10989,10259,10619,11035,10515,10808,11227,11711,12047,12168,11089,9738,10714,11130,11252,11626,12669,12113,11892,13000,13288,13641,14043,15142,15861,15975,16444,16777,17277,16951,18163,18432,19204,17837,17684,19683,18851,18669,18301,19236,19417,18548,20365,19380,18035,18524,19213,19167,19670,20875,22664,22984,23519,22940,22238,23926,24281,26026,27391,28559,28832,29510,31789,29851,29198,29562,32262,32695,34182,33955,31801,30280,28788,30919,32527,34608,34812,36175,38371,38984,39535,39183,39424,37183,41982,44260,44399,43950,45408,44450,44816,42928,43969],"realFrom":"2018-07","last":"2026/12/04"}};
 const NAMES = {acwi:"オルカン", sp500:"S&P500"};
 const TAX = 0.20315;
-const state = {fund:"acwi", start:"2019-01", amount:30000};
+const state = {fund:"acwi", start:"2010-01", amount:30000};
 
 const yen = v => {
   const a = Math.abs(v);
-  const s = a >= 1e8 ? (a/1e8).toFixed(2).replace(/\.?0+$/,"")+"億" : Math.round(a/1e4).toLocaleString("ja-JP")+"万";
+  let s;
+  if (a >= 1e8) s = (a/1e8).toFixed(2).replace(/\.?0+$/,"")+"億";
+  else if (a >= 1e4) s = Math.round(a/1e4).toLocaleString("ja-JP")+"万";
+  else s = Math.round(a).toLocaleString("ja-JP");
   return (v<0?"−":"")+s+"円";
 };
+const yen1 = v => v >= 1e4 ? (Math.round(v/1e3)/10).toLocaleString("ja-JP")+"万円" : Math.round(v).toLocaleString("ja-JP")+"円";
 const ym = s => { const [y,m]=s.split("-"); return `${y}年${+m}月`; };
+const fill = (sel, items, val) => { sel.innerHTML = items.map(([v,t])=>`<option value="${v}">${t}</option>`).join(""); if(val!=null) sel.value=val; };
 
+/* ---------- iDeCo 節税計算 ---------- */
+const CAP = {emp:62000, empdc:62000, self:75000, home:23000};
+const PAYS = [5000,10000,15000,20000,23000,30000,40000,50000,62000,75000];
+function kyuyoKojo(s){ // 給与所得控除（2026年分）
+  let k;
+  if (s <= 3600000) k = s*0.3 + 80000;
+  else if (s <= 6600000) k = s*0.2 + 440000;
+  else if (s <= 8500000) k = s*0.1 + 1100000;
+  else k = 1950000;
+  return Math.max(k, 690000);
+}
+function incomeTax(t){ // 課税所得 → 所得税（復興税込み）
+  if (t <= 0) return 0;
+  t = Math.floor(t/1000)*1000;
+  const B = [[1950000,.05,0],[3300000,.10,97500],[6950000,.20,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.40,2796000],[Infinity,.45,4796000]];
+  for (const [lim,r,d] of B) if (t <= lim) return (t*r - d)*1.021;
+}
+function taxes(gross, work, ideco){
+  const shotoku = work==="self" ? gross : Math.max(0, gross - kyuyoKojo(gross));
+  const shaho = gross*0.15;
+  const base = shotoku - shaho - ideco;
+  const it = incomeTax(base - 620000);
+  const rt = Math.max(0, base - 430000)*0.10;
+  return {it, rt};
+}
+const cWork = document.getElementById("c-work"), cIncome = document.getElementById("c-income"),
+      cPay = document.getElementById("c-pay"), cAge = document.getElementById("c-age");
+const incomes = []; for (let v=200; v<=1000; v+=50) incomes.push(v); for (let v=1100; v<=1500; v+=100) incomes.push(v);
+fill(cIncome, incomes.map(v=>[v*1e4, v.toLocaleString("ja-JP")+"万円"]), 5000000);
+const ages = []; for (let a=20; a<=59; a++) ages.push([a, a+"歳"]);
+fill(cAge, ages, 30);
+function fillPays(){
+  const cap = CAP[cWork.value], cur = +cPay.value || 20000;
+  const list = PAYS.filter(p => p <= cap);
+  fill(cPay, list.map(p=>[p, p.toLocaleString("ja-JP")+"円"+(p===cap?"（上限）":"")]));
+  cPay.value = list.includes(cur) ? cur : list.filter(p=>p<=cur).pop() || list[0];
+}
+function calcIdeco(){
+  const work = cWork.value, gross = +cIncome.value, pay = +cPay.value, age = +cAge.value;
+  document.getElementById("c-income-label").textContent = work==="self" ? "所得（売上−経費）" : "年収";
+  cIncome.disabled = work==="home";
+  const annual = pay*12, years = 60 - age;
+  let save = 0, bd = "";
+  if (work !== "home") {
+    const a = taxes(gross, work, 0), b = taxes(gross, work, annual);
+    const dit = a.it - b.it, drt = a.rt - b.rt;
+    save = dit + drt;
+    bd = `所得税 −${yen1(dit)} ／ 住民税 −${yen1(drt)}`;
+  } else {
+    bd = "収入がないと、税金が安くなる効果はありません";
+  }
+  document.getElementById("c-year").textContent = work==="home" ? "0円" : "約" + yen1(save);
+  document.getElementById("c-breakdown").textContent = bd;
+  document.getElementById("c-total-label").textContent = `60歳まで${years}年続けると（安くなる税金の合計）`;
+  document.getElementById("c-total").textContent = work==="home" ? "0円" : "約" + yen(save*years);
+  document.getElementById("c-annual").textContent = yen1(annual);
+  document.getElementById("c-lock").innerHTML = `🔒 そのかわり、入れたお金 <strong>${yen(annual*years)}</strong>（＋運用で増えた分）は、<strong>60歳まで引き出せません</strong>。` + (work==="home" ? "<br>※ 専業主婦・主夫でも、運用で増えた分が非課税になるメリットはあります。" : "");
+}
+cWork.addEventListener("change", ()=>{ fillPays(); calcIdeco(); });
+[cIncome, cPay, cAge].forEach(s => s.addEventListener("change", calcIdeco));
+cPay.value = 20000; fillPays(); calcIdeco();
+
+/* ---------- 積立シミュレーション ---------- */
 function simulate(fund, start, amount){
   const d = DATA[fund];
-  let i0 = d.months.indexOf(start);
-  if (i0 < 0) i0 = 0;
+  let i0 = d.months.findIndex(m => m >= start);
+  if (i0 < 0) i0 = d.months.length-1;
   let units = 0, principal = 0;
   const pts = [];
   for (let i=i0;i<d.months.length;i++){
     units += amount / d.nav[i];
     principal += amount;
-    pts.push({m:d.months[i], principal, value: units*d.nav[i]});
+    pts.push({m:d.months[i], principal, value: units*d.nav[i], est: d.months[i] < d.realFrom});
   }
   return pts;
 }
+const firstMonth = f => DATA[f].months.find(m => m >= (f==="acwi" ? "2001-01" : "2000-01"));
+const LAST = DATA.acwi.months[DATA.acwi.months.length-1];
+const sYear = document.getElementById("s-year"), sMonth = document.getElementById("s-month");
+const years = []; for (let y=2000; y<=+LAST.slice(0,4); y++) years.push([y, y+"年"]);
+fill(sYear, years, 2010);
+fill(sMonth, Array.from({length:12},(_,i)=>[String(i+1).padStart(2,"0"), (i+1)+"月"]), "01");
+document.getElementById("asof").textContent = DATA.acwi.last;
 
-// start-month options: common range
-const common = DATA.acwi.months.filter(m => DATA.sp500.months.includes(m) && m < DATA.acwi.months[DATA.acwi.months.length-1]);
-const sel = document.getElementById("start");
-common.forEach(m => { const o=document.createElement("option"); o.value=m; o.textContent=ym(m); sel.appendChild(o); });
-sel.value = state.start;
-document.getElementById("asof").textContent = DATA.acwi.last.replace(/\//g,"/");
+function effectiveStart(f){
+  let s = state.start;
+  const min = firstMonth(f);
+  if (s < min) s = min;
+  if (s > LAST) s = LAST;
+  return s;
+}
 
 const chartEl = document.getElementById("chart");
 const tip = document.getElementById("tip");
 const NS = "http://www.w3.org/2000/svg";
 const el = (n,a)=>{const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); return e;};
-
 function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))); for(const s of [1,1.5,2,2.5,3,4,5,6,8,10]) if(s*p>=v) return s*p; return 10*p; }
 
 function draw(pts){
   chartEl.querySelectorAll("svg").forEach(s=>s.remove());
   const W = chartEl.clientWidth || 600, H = Math.round(Math.max(220, Math.min(320, W*0.5)));
-  const m = {l:44,r:12,t:12,b:26};
+  const m = {l:48,r:12,t:12,b:26};
   const iw=W-m.l-m.r, ih=H-m.t-m.b;
   const ymax = niceMax(Math.max(...pts.map(p=>Math.max(p.value,p.principal))));
   const x = i => m.l + (pts.length===1?iw/2: i*iw/(pts.length-1));
   const y = v => m.t + ih - v/ymax*ih;
   const svg = el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"積立の評価額と元本の推移"});
-  // grid
+  // estimated period band
+  const lastEst = pts.map(p=>p.est).lastIndexOf(true);
+  if (lastEst >= 0) {
+    const xe = pts.length===1 ? W-m.r : x(lastEst+ (lastEst < pts.length-1 ? 0.5 : 0));
+    svg.appendChild(el("rect",{x:m.l,y:m.t,width:Math.max(0,xe-m.l),height:ih,fill:"var(--grid)","fill-opacity":.7}));
+    if (xe-m.l > 70) { const t=el("text",{x:m.l+6,y:m.t+14}); t.textContent="指数からの推計"; svg.appendChild(t); }
+  }
   for(let k=0;k<=4;k++){
     const v=ymax*k/4, yy=y(v);
-    svg.appendChild(el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"var(--grid)","stroke-width":1}));
+    svg.appendChild(el("line",{x1:m.l,x2:W-m.r,y1:yy,y2:yy,stroke:"var(--line2)","stroke-width":1,"stroke-opacity":.6}));
     const t=el("text",{x:m.l-6,y:yy+4,"text-anchor":"end"}); t.textContent = v===0?"0":yen(v).replace("円",""); svg.appendChild(t);
   }
-  // x labels: Januaries
-  const step = pts.length>72?2:1;
+  const span = pts.length/12;
+  const step = span>16?5:span>7?2:1;
   pts.forEach((p,i)=>{ if(p.m.endsWith("-01") && (+p.m.slice(0,4))%step===0){
     const t=el("text",{x:x(i),y:H-6,"text-anchor":"middle"}); t.textContent=p.m.slice(0,4); svg.appendChild(t);
   }});
-  // gain area
   let area = pts.map((p,i)=>`${i?"L":"M"}${x(i)},${y(p.value)}`).join("");
   area += pts.slice().reverse().map((p,j)=>`L${x(pts.length-1-j)},${y(p.principal)}`).join("")+"Z";
   svg.appendChild(el("path",{d:area,fill:"var(--accent)","fill-opacity":.10}));
   const line = key => pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join("");
   svg.appendChild(el("path",{d:line("principal"),fill:"none",stroke:"var(--principal)","stroke-width":2,"stroke-dasharray":"4 3","stroke-linejoin":"round"}));
   svg.appendChild(el("path",{d:line("value"),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round"}));
-  // end marker
   const L=pts.length-1;
   svg.appendChild(el("circle",{cx:x(L),cy:y(pts[L].value),r:4,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2}));
-  // hover
   const cross = el("line",{y1:m.t,y2:m.t+ih,stroke:"var(--ink2)","stroke-width":1,"stroke-dasharray":"2 2",visibility:"hidden"});
   const dot = el("circle",{r:4,fill:"var(--accent)",stroke:"var(--card)","stroke-width":2,visibility:"hidden"});
   svg.appendChild(cross); svg.appendChild(dot);
@@ -341,11 +504,12 @@ function draw(pts){
     const p=pts[i], px=x(i);
     cross.setAttribute("x1",px); cross.setAttribute("x2",px); cross.setAttribute("visibility","visible");
     dot.setAttribute("cx",px); dot.setAttribute("cy",y(p.value)); dot.setAttribute("visibility","visible");
-    tip.innerHTML = `<b>${ym(p.m)}</b><br><span class="sw" style="background:var(--accent)"></span>評価額 ${yen(p.value)}<br><span class="sw" style="background:var(--principal)"></span>元本 ${yen(p.principal)}<br>${p.value>=p.principal?"＋":""}${yen(p.value-p.principal)}（${((p.value/p.principal-1)*100).toFixed(0)}%）`;
+    tip.innerHTML = `<b>${ym(p.m)}</b>${p.est?"（推計）":""}<br><span class="sw" style="background:var(--accent)"></span>評価額 ${yen(p.value)}<br><span class="sw" style="background:var(--principal)"></span>元本 ${yen(p.principal)}<br>${p.value>=p.principal?"＋":""}${yen(p.value-p.principal)}（${((p.value/p.principal-1)*100).toFixed(0)}%）`;
     tip.style.display="block";
     const left = px/W*r.width, tw = tip.offsetWidth;
     tip.style.left = Math.min(Math.max(0,left-tw/2), r.width-tw)+"px";
-    tip.style.top = (y(p.value)/H*r.height - tip.offsetHeight - 12 < 0 ? y(p.value)/H*r.height+14 : y(p.value)/H*r.height - tip.offsetHeight - 12)+"px";
+    const ty = y(p.value)/H*r.height;
+    tip.style.top = (ty - tip.offsetHeight - 12 < 0 ? ty+14 : ty - tip.offsetHeight - 12)+"px";
   };
   const leave = ()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");};
   hit.addEventListener("mousemove",move); hit.addEventListener("mouseleave",leave);
@@ -354,7 +518,12 @@ function draw(pts){
 }
 
 function render(){
-  const pts = simulate(state.fund, state.start, state.amount);
+  state.start = `${sYear.value}-${sMonth.value}`;
+  const start = effectiveStart(state.fund);
+  const note = document.getElementById("datenote");
+  if (start !== state.start) note.textContent = state.start > LAST ? `データは${ym(LAST)}までです。` : `${NAMES[state.fund]}のデータは${ym(firstMonth(state.fund))}からなので、そこから計算しています。`;
+  else note.textContent = "";
+  const pts = simulate(state.fund, start, state.amount);
   const last = pts[pts.length-1];
   const gain = last.value - last.principal;
   document.getElementById("r-label").textContent = `今の評価額（${NAMES[state.fund]}）`;
@@ -364,9 +533,10 @@ function render(){
   document.getElementById("taxline").innerHTML = gain>0
     ? `💡 普通の口座なら、売るときに増えた分の約20%＝<strong>約${yen(gain*TAX)}</strong>が税金。NISAなら<strong>これが0円</strong>。`
     : `いまは元本を下回っています。積立は「下がった時に安く多く買える」のが強みです。`;
-  const both = ["acwi","sp500"].map(f=>{const p=simulate(f,state.start,state.amount); const l=p[p.length-1];
-    return `<div class="fact"><small>${NAMES[f]}だったら</small><strong>${yen(l.value)}</strong> <span class="note">（${((l.value/l.principal-1)*100).toFixed(0)}%増）</span></div>`;}).join("");
-  document.getElementById("both").innerHTML = both;
+  document.getElementById("both").innerHTML = ["acwi","sp500"].map(f=>{
+    const s = effectiveStart(f), p = simulate(f, s, state.amount), l = p[p.length-1];
+    return `<div class="fact"><small>${NAMES[f]}だったら${s!==state.start && state.start<=LAST?`（${ym(s)}から）`:""}</small><strong>${yen(l.value)}</strong> <span class="note">（${((l.value/l.principal-1)*100).toFixed(0)}%増）</span></div>`;
+  }).join("");
   draw(pts);
 }
 
@@ -375,7 +545,7 @@ document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",(
   document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   render();
 }));
-sel.addEventListener("change",()=>{state.start=sel.value;render();});
+[sYear, sMonth].forEach(s => s.addEventListener("change", render));
 document.getElementById("amount").addEventListener("change",e=>{state.amount=+e.target.value;render();});
 let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120);});
 render();
