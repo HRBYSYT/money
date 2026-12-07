@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7B2C3A">
+<link rel="canonical" href="https://money.hrby.jp.net/furusato/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HRBY Tools">
+<meta property="og:title" content="3分でわかる ふるさと納税">
+<meta property="og:description" content="自己負担は年2,000円だけ。年収からいくらまで寄付できるかも計算できます。">
+<meta property="og:url" content="https://money.hrby.jp.net/furusato/">
+<meta property="og:locale" content="ja_JP">
+<title>3分でわかる ふるさと納税｜お金の超入門</title>
+<meta name="description" content="ふるさと納税を知らない人向けに、大事なことだけ短く。自己負担は年2,000円だけの仕組みと、年収からいくらまで寄付できるかの計算機つき。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#EFECE6; --card:#FCFBF7; --card2:#F6F3EC; --ink:#292524; --ink2:#78716c; --body:#44403c;
+  --line:#e7e5e4; --line2:#d6d3d1;
+  --accent:#7B2C3A; --accent-soft:rgba(123,44,58,.07); --gold:#F2B84B; --principal:#a8a29e; --good:#2f7a4a;
+  --grid:#ebe7e0; --warn-bg:#FBF1DC;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Noto Sans JP","Segoe UI",system-ui,sans-serif;
+  line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
+body{color:var(--body)}
+h1,h2,strong,b,.fact strong,.result strong,table.cmp td,.steps b{color:var(--ink)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.top{padding:max(16px,env(safe-area-inset-top)) 0 0}
+header.top .wrap{padding-bottom:16px;border-bottom:1px solid var(--line2)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;color:var(--accent);letter-spacing:.04em}
+.logo img{width:28px;height:28px;border-radius:7px}
+nav a{color:var(--ink2);text-decoration:none;font-size:13px;padding:8px 10px;border-radius:8px}
+nav a:hover{color:var(--accent);background:var(--card)}
+.hero{padding:56px 0 28px}
+.hero .kicker{color:var(--accent);font-weight:700;font-size:14px;margin:0 0 6px}
+.hero h1{color:var(--accent)!important;font-size:clamp(28px,6vw,42px);line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
+.hero p{color:var(--ink2);margin:0}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0 0;padding:0;list-style:none}
+.points li{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(68,64,60,.05);padding:16px}
+.points b{display:block;font-size:22px;color:var(--accent);line-height:1.3}
+.points span{font-size:14px;color:var(--ink2)}
+section{padding:40px 0;border-top:1px dashed var(--line2)}
+section:first-of-type{border-top:0}
+h2{font-size:22px;margin:0 0 8px;line-height:1.4;padding-left:12px;border-left:4px solid var(--accent)}
+h2 .num{color:var(--gold);margin-right:8px;font-weight:800}
+.lead{color:var(--ink2);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(68,64,60,.05);padding:14px 16px}
+.fact small{display:block;color:var(--ink2);font-size:13px}
+.fact strong{font-size:20px}
+ul.simple{margin:0;padding-left:1.2em}
+ul.simple li{margin:4px 0}
+.note{font-size:13px;color:var(--ink2)}
+.warn{background:var(--warn-bg);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:14px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+table.cmp th,table.cmp td{padding:12px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{background:var(--accent-soft);font-size:14px}
+table.cmp tbody th{color:var(--ink2);font-weight:600;font-size:14px;white-space:nowrap}
+table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
+.verdict{margin-top:16px;padding:16px;border-left:4px solid var(--gold);background:var(--card);border-radius:0 12px 12px 0}
+
+/* simulator */
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.controls label{font-size:13px;color:var(--ink2);display:block;margin-bottom:4px}
+.controls select,.controls input{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:14px;padding:10px 4px;border:0;background:var(--card2);color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:700}
+.result{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 18px}
+.result div{padding:4px 0}
+.result small{display:block;font-size:13px;color:var(--ink2)}
+.result strong{font-size:clamp(20px,4.6vw,30px);line-height:1.2;font-variant-numeric:tabular-nums}
+.result .big strong{color:var(--ink);font-size:clamp(32px,8vw,40px)}
+.result .gain strong{color:var(--good)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-size:11px;fill:var(--ink2);font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--card2);border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 6px 20px rgba(68,64,60,.14);white-space:nowrap;display:none;font-variant-numeric:tabular-nums}
+.tip b{font-size:13px}
+.tip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.taxline{margin-top:14px;font-size:14px;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+details{margin-top:12px;font-size:14px}
+details summary{cursor:pointer;color:var(--ink2)}
+.both{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.both .fact strong{font-variant-numeric:tabular-nums}
+
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(68,64,60,.05);padding:14px 16px 14px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps b{display:block}
+.steps span{font-size:14px;color:var(--ink2)}
+footer{margin-top:24px;padding:24px 0 max(32px,env(safe-area-inset-bottom));color:var(--ink2);font-size:12.5px;border-top:1px solid var(--line)}
+footer a{color:var(--ink2);text-decoration:none;margin-right:14px}
+footer a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:620px){
+  .points,.result{grid-template-columns:1fr}
+  .points li{display:flex;align-items:baseline;gap:12px}
+  .points b{display:inline;font-size:18px;min-width:6.5em}
+  .controls{grid-template-columns:1fr 1fr}
+  .controls .full{grid-column:1/-1}
+  .result{grid-template-columns:1fr 1fr}
+  .result .big{grid-column:1/-1}
+  nav{display:none}
+  table.cmp{font-size:14px}
+  table.cmp th,table.cmp td{padding:10px 8px}
+}
+</style>
+<style>
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.duo .box{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card)}
+.duo .box.plus{border-top:5px solid var(--accent)}
+.duo .box.minus{border-top:5px solid var(--principal)}
+.duo .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:6px}
+.duo .plus .tag{background:var(--accent);color:#fff}
+.duo .minus .tag{background:#e7e5e4;color:var(--body)}
+.duo .box strong{display:block;font-size:19px;line-height:1.45;margin-bottom:6px}
+.duo .box p{margin:0;font-size:14px}
+.calc h3{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.calc .sub{margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.controls.four{grid-template-columns:repeat(4,1fr)}
+.saving{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:6px 0 10px}
+.saving .hero-num{background:var(--accent);color:#fff;border-radius:14px;padding:16px 18px}
+.saving .hero-num small{display:block;font-size:13px;opacity:.85}
+.saving .hero-num strong{display:block;color:#fff;font-size:clamp(30px,7vw,40px);line-height:1.2;font-variant-numeric:tabular-nums}
+.saving .hero-num span{font-size:13px;opacity:.9}
+.saving .side{display:grid;gap:8px}
+.saving .side div{background:var(--card2);border-radius:12px;padding:10px 14px}
+.saving .side small{display:block;font-size:12.5px;color:var(--ink2)}
+.saving .side b{font-size:20px;font-variant-numeric:tabular-nums}
+.lockline{font-size:14px;background:var(--card2);border-radius:12px;padding:12px 16px;border-left:4px solid var(--principal)}
+.limits td:last-child{white-space:nowrap;font-weight:700;color:var(--ink);width:7em}
+.limits td small{display:block;font-weight:400;color:var(--ink2);font-size:12px;white-space:normal}
+.calc .controls .age{}
+@media (max-width:620px){.calc .controls .age{grid-column:1/-1}}
+.legend{flex-wrap:wrap;gap:2px 14px}
+.legend span{white-space:nowrap}
+.cardtitle{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.card .sub{margin:0 0 14px;font-size:13px;color:var(--ink2)}
+.sechead{margin:28px 0 8px;font-size:17px;color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:3.2em 1fr 3.4em;align-items:center;gap:10px;font-size:14px}
+.bar .bl{color:var(--ink2);text-align:right}
+.bar .bt{height:18px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bar .bt i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:3px}
+.bar b{font-variant-numeric:tabular-nums}
+.bar.zero b{color:var(--good)}
+.punch{margin:16px 0 0;font-size:15px;line-height:1.8}
+.apples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ap{background:var(--card2);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line)}
+.ap small{display:block;color:var(--ink2);font-size:12.5px;font-weight:700}
+.ap .price{display:block;font-size:20px;font-weight:800;color:var(--ink);margin:4px 0}
+.ap .got{display:block;font-size:14px}
+.ap em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px}
+.ap.down{border-color:var(--accent);background:var(--accent-soft)}
+.ap.down .price{color:var(--accent)}
+.ap.up .got b{color:var(--good)}
+@media (max-width:620px){.apples{grid-template-columns:1fr}.ap{display:grid;grid-template-columns:5.5em 1fr;text-align:left;align-items:center;gap:0 10px}.ap small{grid-row:span 2}.ap em{grid-column:2;justify-self:start}}
+.nw{display:inline-block}
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+#taxline,#c-lock,#c-breakdown,#c-total-label,#datenote,#both,.tip,#r-label{word-break:normal}
+h1,h2,h3,.duo strong,.cardtitle{text-wrap:balance}
+table.cmp small{font-size:12.5px;color:var(--ink2)}
+@media (max-width:620px){
+  .points li{display:block}
+  .points b{display:block;font-size:19px;margin-bottom:2px}
+  .wrap{padding:0 18px}
+}
+.fact{min-width:0}
+@media (max-width:620px){#long .facts{grid-template-columns:1fr}}
+.ap em{white-space:nowrap}
+@media (max-width:620px){.fact strong{font-size:17px}}
+@media (max-width:380px){table.cmp{font-size:13px}table.cmp th,table.cmp td{padding:9px 6px}}
+h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
+#taxline strong,#c-lock strong,#both strong,.result strong,.saving b,.saving strong{white-space:nowrap}
+.reasons{display:grid;gap:12px}
+.reason{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 58px;box-shadow:0 1px 2px rgba(68,64,60,.05)}
+.reason .rn{position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.reason>strong{display:block;font-size:18px;line-height:1.45;margin-bottom:6px}
+.reason p{margin:0;font-size:14.5px}
+.reason table.fee{margin:12px 0 6px;font-size:14px}
+.reason table.fee td:last-child{white-space:nowrap;text-align:right}
+.others{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.other{background:var(--card2);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.other b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.other p{margin:0;font-size:14px}
+@media (max-width:620px){.others{grid-template-columns:1fr}.reason{padding:16px 16px 16px 52px}.reason .rn{left:14px;top:16px}}
+.datenote{font-size:12.5px;color:var(--ink2);margin:-6px 0 12px;min-height:1em}
+@media (max-width:620px){
+  .duo,.saving{grid-template-columns:1fr}
+  .controls.four{grid-template-columns:1fr 1fr}
+}
+</style>
+<style>
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.flow .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.flow .st .ic{font-size:26px;display:block}
+.flow .st b{display:block;font-size:15.5px;color:var(--ink);margin:4px 0 2px}
+.flow .st small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.stack{display:grid;gap:8px;margin:4px 0 0}
+.don{display:grid;grid-template-columns:5.5em 1fr auto;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.don .who{font-size:12.5px;color:var(--ink2);font-weight:700}
+.don .ret{text-align:right;white-space:nowrap}
+.don .ret small{display:block;font-size:12px;color:var(--ink2)}
+.don.first{border-color:var(--accent);background:var(--accent-soft)}
+.don .pay{color:var(--accent);font-weight:800}
+.total{margin-top:12px;background:var(--accent);color:#fff;border-radius:14px;padding:14px 18px;font-size:15px}
+.total strong{color:#fff;font-size:22px}
+.capbox{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin:6px 0 10px}
+.capbox .hero-num{background:var(--accent);color:#fff;border-radius:14px;padding:16px 18px}
+.capbox .hero-num small{display:block;font-size:13px;opacity:.85}
+.capbox .hero-num strong{display:block;color:#fff;font-size:clamp(30px,7vw,40px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.capbox .hero-num span{font-size:13px;opacity:.9}
+.capbox .side{display:grid;gap:8px}
+.capbox .side div{background:var(--card2);border-radius:12px;padding:10px 14px}
+.capbox .side small{display:block;font-size:12.5px;color:var(--ink2)}
+.capbox .side b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip2{font-size:14px;background:var(--card2);border-radius:12px;padding:12px 16px;border-left:4px solid var(--gold)}
+#f-note{word-break:normal}
+@media (max-width:620px){
+  .flow{grid-template-columns:1fr}
+  .flow .st{display:grid;grid-template-columns:2.4em 1fr;text-align:left;align-items:center;gap:0 10px}
+  .flow .st .ic{grid-row:span 2}
+  .capbox{grid-template-columns:1fr}
+  .don{grid-template-columns:4.6em 1fr auto}
+}
+@media (max-width:380px){table.cmp tbody th{white-space:normal;font-size:12.5px}table.cmp thead th{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">お金の<wbr>超入門</a>
+  <nav><a href="#what">しく<wbr>み</a><a href="#cost"><span class="nw">2,000円</span></a><a href="#calc">上限を<wbr>計算</a><a href="#how">手続き</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">やらないと<wbr>損する</p>
+    <h1><span class="nw">3</span>分で<wbr>わかる<br>ふるさと<wbr>納税</h1>
+    <p>「好きな<wbr>地域に<wbr>寄付すると、<wbr>お礼の<wbr>品が<wbr>もらえて、<wbr>その<wbr>ぶん<wbr>税金が<wbr>安くなる」しくみです。<br>大事なのは<wbr>この<span class="nw">3</span>つだけ。</p>
+    <ul class="points">
+      <li><b>負担は<wbr>年<span class="nw">2,000円</span></b><span>何件寄付しても、<wbr>自己負担は<span class="nw">1年</span>で<span class="nw">2,000円</span>だけ。</span></li>
+      <li><b>お礼の<wbr>品が<wbr>もらえる</b><span>お米・<wbr>お肉・日用品など。<wbr>寄付額の<span class="nw">3</span>割くらいまで。</span></li>
+      <li><b>上限だけ<wbr>守る</b><span>年収などで<wbr>決まる<wbr>上限を<wbr>超えると、<wbr>超えた<wbr>分は<wbr>戻らない。</span></li>
+    </ul>
+  </div>
+
+  <section id="what">
+    <h2><span class="num">01</span>ふるさと<wbr>納税って？</h2>
+    <p class="lead">住んでいない<wbr>地域にも<wbr>「寄付」<wbr>できる<wbr>制度。<wbr>寄付した<wbr>お金は、<strong>翌年の<wbr>税金から<wbr>引いて<wbr>もらえる</strong>。</p>
+    <div class="flow">
+      <div class="st"><span class="ic">🏞️</span><b>好きな<wbr>地域に<wbr>寄付</b><small>専用サイトで<wbr>選んで、<wbr>ネットで<wbr>支払うだけ</small></div>
+      <div class="st"><span class="ic">📦</span><b>お礼の<wbr>品が<wbr>届く</b><small>お米・<wbr>お肉・果物・日用品など</small></div>
+      <div class="st"><span class="ic">🧾</span><b>翌年の<wbr>税金が<wbr>安くなる</b><small>寄付額から<span class="nw">2,000円</span>を<wbr>引いた<wbr>分</small></div>
+    </div>
+    <p class="note">ざっくり言うと<wbr>「どうせ払う<wbr>税金を、<wbr>先に<wbr>好きな<wbr>地域へ<wbr>払って、<wbr>お礼の<wbr>品を<wbr>もらう」イメージ。<wbr>税金<wbr>その<wbr>ものが<wbr>減るわけではないけど、<span class="nw">2,000円</span>で<wbr>お礼の<wbr>品が<wbr>もらえる<wbr>分おトク。</p>
+  </section>
+
+  <section id="cost">
+    <h2><span class="num">02</span>負担は<wbr>年<span class="nw">2,000円</span>だけ</h2>
+    <p class="lead"><span class="nw">2,000円</span>は<strong>ちゃんと<wbr>自分で<wbr>負担する</strong>。<wbr>でも<wbr>かかるのは<strong>その<wbr>年の<wbr>最初の<span class="nw">2,000円</span>だけ</strong>。<span class="nw">2件</span>目からは、<wbr>上限までなら<wbr>全額<wbr>戻ってくる。</p>
+    <div class="card">
+      <h3 class="cardtitle">例：<span class="nw">1年</span>で<span class="nw">3</span>つの<wbr>地域に<wbr>寄付した<wbr>場合</h3>
+      <p class="sub">上限が<span class="nw">5万円</span>の<wbr>人の<wbr>ケース</p>
+      <div class="stack">
+        <div class="don first"><span class="who"><span class="nw">1件</span>目</span><span>お米 <b><span class="nw">1万円</span></b></span><span class="ret"><span class="nw">8,000円</span> 戻る<small>負担 <span class="pay"><span class="nw">2,000円</span></span></small></span></div>
+        <div class="don"><span class="who"><span class="nw">2件</span>目</span><span>お肉 <b><span class="nw">2万円</span></b></span><span class="ret"><span class="nw">2万円</span> 戻る<small>負担 <span class="nw">0円</span></small></span></div>
+        <div class="don"><span class="who"><span class="nw">3件</span>目</span><span>果物 <b><span class="nw">1.5万円</span></b></span><span class="ret"><span class="nw">1.5万円</span> 戻る<small>負担 <span class="nw">0円</span></small></span></div>
+      </div>
+      <div class="total">合計<span class="nw">4.5万円</span>寄付して、<br>戻るのは<span class="nw">4.3万円</span>。<br>負担は <strong><span class="nw">2,000円</span>だけ</strong>で、<wbr>お礼の<wbr>品が<span class="nw">3</span>つ。</div>
+      <p class="note" style="margin-top:10px">※ <span class="nw">2,000円</span>は<wbr>「<span class="nw">1件</span>ごと」ではなく<wbr>「<span class="nw">1年</span>に<span class="nw">1</span>回」。<span class="nw">1件</span>だけでも<span class="nw">10件</span>でも<wbr>同じ。<wbr>上限を<wbr>超えた<wbr>分は<wbr>戻らず、<wbr>そのまま<wbr>自己負担に<wbr>なる。</p>
+    </div>
+  </section>
+
+  <section id="calc">
+    <h2><span class="num">03</span>あなたは<wbr>いくらまで？</h2>
+    <p class="lead">上限は<wbr>年収と<wbr>家族構成で<wbr>決まる。<wbr>選ぶと、<wbr>ざっくり計算します。</p>
+    <div class="card">
+      <div class="controls">
+        <div><label for="f-income">年収</label><select id="f-income"></select></div>
+        <div><label for="f-spouse">配偶者を<wbr>扶養</label>
+          <select id="f-spouse">
+            <option value="0" selected>していない</option>
+            <option value="1">している</option>
+          </select>
+        </div>
+        <div><label for="f-hs">高校生の<wbr>子ども</label><select id="f-hs"></select></div>
+        <div><label for="f-univ">大学生の<wbr>子ども</label><select id="f-univ"></select></div>
+        <div class="full" style="grid-column:1/-1"><label for="f-ideco">iDeCoの<wbr>掛金<wbr>（月）</label>
+          <select id="f-ideco">
+            <option value="0" selected>していない</option>
+            <option value="10000">1万円</option>
+            <option value="20000">2万円</option>
+            <option value="23000">2.3万円</option>
+            <option value="40000">4万円</option>
+            <option value="62000">6.2万円</option>
+          </select>
+        </div>
+      </div>
+      <div class="capbox" aria-live="polite">
+        <div class="hero-num"><small>寄付できる<wbr>上限の<wbr>目安</small><strong id="f-cap">—</strong><span>この<wbr>金額までなら、<wbr>負担は<span class="nw">2,000円</span>だけ</span></div>
+        <div class="side">
+          <div><small>もらえる<wbr>お礼の<wbr>品の<wbr>目安</small><b id="f-gift">—</b></div>
+          <div><small>安心ライン<wbr>（目安の<span class="nw">9</span>割）</small><b id="f-safe">—</b></div>
+        </div>
+      </div>
+      <div class="tip2" id="f-note">💡 上限ちょうどは<wbr>避けて、<wbr>少し<wbr>余裕を<wbr>持たせるのが<wbr>おすすめ。<wbr>年収が<wbr>見込みより<wbr>下がると、<wbr>上限も<wbr>下がる。</div>
+      <details>
+        <summary>計算の<wbr>前提</summary>
+        <p class="note">会社員<wbr>（給与収入のみ）と<wbr>して、<span class="nw">2026年</span>分の<wbr>税制で<wbr>概算。<wbr>社会保険料は<wbr>年収の<span class="nw">15%</span>、<wbr>ほかの<wbr>控除<wbr>（住宅ローン控除・医療費控除・生命保険料控除など）は<wbr>ない<wbr>ものと<wbr>しています。<wbr>共働きで<wbr>配偶者に<wbr>収入が<wbr>ある<wbr>場合は<wbr>「していない」を<wbr>選びます。<span class="nw">16歳</span>未満の<wbr>子どもは上限に<wbr>影響しません。<wbr>計算式：住民税所得割額×<span class="nw">20%</span> ÷<wbr>（<span class="nw">90%</span> − 所得税率×<span class="nw">1.021</span>）<span class="nw">＋2,000円</span>。<wbr>住宅ローン控除や<wbr>医療費控除が<wbr>ある<wbr>人、<wbr>自営業の<wbr>人は<wbr>上限が<wbr>変わるので、<wbr>各ふるさと<wbr>納税サイトの<wbr>詳しい<wbr>シミュレーションで<wbr>確認してください。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2><span class="num">04</span>手続きは<span class="nw">2</span>通り</h2>
+    <p class="lead">寄付した<wbr>あと、<wbr>「税金を<wbr>安くして」と<wbr>申請が<wbr>必要。<wbr>会社員は<wbr>かんたんな<wbr>方で<wbr>OK。</p>
+    <table class="cmp">
+      <thead><tr><th></th><th>ワンストップ特例</th><th>確定申告</th></tr></thead>
+      <tbody>
+        <tr><th>こんな<wbr>人</th><td>会社員で、<wbr>寄付先が<span class="nw">5</span>自治体以内</td><td><span class="nw">6</span>自治体以上、<wbr>自営業、<wbr>医療費控除なども<wbr>する<wbr>人</td></tr>
+        <tr><th>やる<wbr>こと</th><td>寄付ごとに<wbr>申請書を<wbr>出す<wbr>（ネットで<wbr>完結で<wbr>きる<wbr>所も<wbr>多い）</td><td>翌年<span class="nw">2</span>〜<span class="nw">3月</span>に<wbr>確定申告</td></tr>
+        <tr><th>締め切り</th><td>翌年<span class="nw">1月</span><span class="nw">10日</span>まで</td><td>翌年<span class="nw">3月</span><span class="nw">15日</span>ごろまで</td></tr>
+        <tr><th>減る<wbr>税金</th><td>翌年の<wbr>住民税<wbr>（<span class="nw">6月</span>から<wbr>毎月<wbr>少し<wbr>ずつ）</td><td>所得税の<wbr>還付＋翌年の<wbr>住民税</td></tr>
+      </tbody>
+    </table>
+    <p class="note">※ 申請を<wbr>忘れると、<wbr>ただの<wbr>寄付に<wbr>なって<wbr>税金は<wbr>安くならない。<wbr>ワンストップ特例を<wbr>出していても、<wbr>確定申告を<wbr>した<wbr>場合は<wbr>確定申告に<wbr>寄付も<wbr>書く<wbr>必要が<wbr>ある。</p>
+  </section>
+
+  <section id="care">
+    <h2><span class="num">05</span>気を<wbr>つける<wbr>こと</h2>
+    <ul class="simple">
+      <li><strong><span class="nw">1月</span>〜<span class="nw">12月</span>の<span class="nw">1年</span>ごと</strong>。<span class="nw">12月</span><span class="nw">31日</span>までに<wbr>支払いを<wbr>済ませた<wbr>分が<wbr>その<wbr>年の<wbr>分。<wbr>年末は<wbr>混むので<wbr>早めに。</li>
+      <li><strong>上限を<wbr>超えない</strong>。<wbr>超えた<wbr>分は<wbr>ただの<wbr>寄付に<wbr>なる。</li>
+      <li><strong>住宅ローン控除・医療費控除・iDeCo</strong>を<wbr>している<wbr>人は<wbr>上限が<wbr>下がることがある。<wbr>上の<wbr>計算機で<wbr>iDeCoの<wbr>影響は<wbr>確認できる。</li>
+      <li><strong>収入が<wbr>ない<wbr>人</strong>（専業主婦・主夫、<wbr>学生など）は、<wbr>税金を<wbr>払っていないので<wbr>安くならない。<wbr>家族の<wbr>中で、<wbr>働いて<wbr>税金を<wbr>払っている<wbr>人の<wbr>名義で<wbr>寄付する。</li>
+    </ul>
+    <p class="note">※ iDeCoに<wbr>ついては<a href="/nisa/#ideco">「<span class="nw">5</span>分で<wbr>わかる<wbr> NISA と<wbr> iDeCo」</a>へ。</p>
+  </section>
+
+  <section id="start">
+    <h2><span class="num">06</span>始め方</h2>
+    <ol class="steps">
+      <li><b>上限を<wbr>調べる</b><span>上の<wbr>計算機か、<wbr>ふるさと<wbr>納税サイトの<wbr>シミュレーションで。</span></li>
+      <li><b>ふるさと<wbr>納税サイトで<wbr>選んで<wbr>寄付</b><span>さと<wbr>ふる<wbr>・楽天ふるさと<wbr>納税・ふるなびなど。<wbr>ネット通販と<wbr>同じ<wbr>感覚。</span></li>
+      <li><b>申請を<wbr>出す</b><span>ワンストップ特例の<wbr>申請書か、<wbr>確定申告。<wbr>これを<wbr>忘れない<wbr>ことが<wbr>一番<wbr>大事。</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  本ページは<wbr>一般的な<wbr>情報提供を<wbr>目的とした<wbr>もので、<wbr>税額を<wbr>保証する<wbr>ものではありません。<wbr>制度の<wbr>内容は<wbr>変わる<wbr>ことがあります。<wbr>正確な<wbr>上限額は<wbr>各ふるさと<wbr>納税サイトや<wbr>税務署・<wbr>お住まいの<wbr>自治体で<wbr>確認してください。<br><br><a href="/">お金の<wbr>超入門 トップへ</a><a href="https://hrby.jp.net/">HRBY Tools</a><a href="https://forms.gle/EhNrFGn2ihwL5E8n6" target="_blank" rel="noopener">お問い合わせ</a><br><br>© 2026 HRBY Tools
+</div></footer>
+
+<script>
+const fill = (sel, items, val) => { sel.innerHTML = items.map(([v,t])=>`<option value="${v}">${t}</option>`).join(""); if(val!=null) sel.value=val; };
+const man = v => v >= 1e4 ? (Math.floor(v/1e3)/10).toLocaleString("ja-JP")+"万円" : Math.round(v).toLocaleString("ja-JP")+"円";
+function kyuyoKojo(s){
+  let k;
+  if (s <= 3600000) k = s*0.3 + 80000;
+  else if (s <= 6600000) k = s*0.2 + 440000;
+  else if (s <= 8500000) k = s*0.1 + 1100000;
+  else k = 1950000;
+  return Math.max(k, 690000);
+}
+function itRate(t){
+  if (t <= 0) return 0;
+  for (const [lim,r] of [[1950000,.05],[3300000,.10],[6950000,.20],[9000000,.23],[18000000,.33],[40000000,.40],[Infinity,.45]]) if (t <= lim) return r;
+}
+function furusatoCap(gross, spouse, hs, univ, idecoMonthly){
+  const shotoku = Math.max(0, gross - kyuyoKojo(gross));
+  const shaho = gross*0.15, ideco = idecoMonthly*12;
+  // 配偶者控除（本人の合計所得で逓減）
+  let spIT=0, spRT=0;
+  if (spouse){
+    if (shotoku <= 9000000){spIT=380000;spRT=330000;}
+    else if (shotoku <= 9500000){spIT=260000;spRT=220000;}
+    else if (shotoku <= 10000000){spIT=130000;spRT=110000;}
+  }
+  const depIT = hs*380000 + univ*630000, depRT = hs*330000 + univ*450000;
+  const taxableIT = shotoku - shaho - ideco - 620000 - spIT - depIT;
+  const taxableRT = Math.max(0, Math.floor((shotoku - shaho - ideco - 430000 - spRT - depRT)/1000)*1000);
+  // 調整控除
+  const diff = 50000 + (spRT ? 50000 : 0) + hs*50000 + univ*180000;
+  let adj = 0;
+  if (taxableRT > 0){
+    if (taxableRT <= 2000000) adj = Math.min(diff, taxableRT)*0.05;
+    else adj = Math.max((diff - (taxableRT - 2000000))*0.05, 2500);
+    if (shotoku > 25000000) adj = 0;
+  }
+  const shotokuwari = Math.max(0, taxableRT*0.10 - adj); // 住民税所得割（調整控除後）
+  if (shotokuwari <= 0) return 0;
+  const rate = itRate(taxableIT);
+  return shotokuwari*0.20/(0.90 - rate*1.021) + 2000;
+}
+const fIncome=document.getElementById("f-income"), fSpouse=document.getElementById("f-spouse"),
+      fHs=document.getElementById("f-hs"), fUniv=document.getElementById("f-univ"), fIdeco=document.getElementById("f-ideco");
+const incomes=[]; for(let v=200; v<=1000; v+=50) incomes.push(v); for(let v=1100; v<=2000; v+=100) incomes.push(v);
+fill(fIncome, incomes.map(v=>[v*1e4, v.toLocaleString("ja-JP")+"万円"]), 5000000);
+const kids=[[0,"いない"],[1,"1人"],[2,"2人"],[3,"3人"]];
+fill(fHs, kids, 0); fill(fUniv, kids, 0);
+function calc(){
+  const cap = furusatoCap(+fIncome.value, +fSpouse.value, +fHs.value, +fUniv.value, +fIdeco.value);
+  const c = Math.floor(cap/1000)*1000;
+  document.getElementById("f-cap").textContent = c > 2000 ? "約"+man(c) : "0円";
+  document.getElementById("f-gift").textContent = c > 2000 ? "約"+man(c*0.3)+"分まで" : "—";
+  document.getElementById("f-safe").textContent = c > 2000 ? man(Math.floor(c*0.9/1000)*1000) : "—";
+}
+[fIncome,fSpouse,fHs,fUniv,fIdeco].forEach(s=>s.addEventListener("change",calc));
+calc();
+</script>
+</body>
+</html>
