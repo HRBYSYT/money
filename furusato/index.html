@@ -234,6 +234,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
   .capbox{grid-template-columns:1fr}
   .don{grid-template-columns:4.6em 1fr auto}
 }
+@media (max-width:360px){#cost .lead{font-size:13.5px}}
 .unit{position:relative}
 .unit input{padding-right:4.2em !important}
 .unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink2);pointer-events:none}
@@ -281,7 +282,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
 
   <section id="cost">
     <h2><span class="num">02</span>負担は<wbr>年<span class="nw">2,000円</span>だけ</h2>
-    <p class="lead"><span class="nw">2,000円</span>は<strong>ちゃんと<wbr>自分で<wbr>負担する</strong>。<wbr>でも<wbr>かかるのは<strong>その<wbr>年の<wbr>最初の<span class="nw">2,000円</span>だけ</strong>。<span class="nw">2件</span>目からは、<wbr>上限までなら<wbr>全額<wbr>戻ってくる。</p>
+    <p class="lead"><span class="nw">2,000円</span>は<strong>ちゃんと<wbr>自分で<wbr>負担する</strong>。<br>でも<wbr>かかるのは<strong>その<wbr>年の<wbr>最初の<span class="nw">2,000円</span>だけ</strong>。<br><span class="nw">2件</span>目からは、<wbr>上限までなら<wbr>全額<wbr>戻ってくる。</p>
     <div class="card">
       <h3 class="cardtitle">例：<span class="nw">1年</span>で<span class="nw">3</span>つの<wbr>地域に<wbr>寄付した<wbr>場合</h3>
       <p class="sub">上限が<span class="nw">5万円</span>の<wbr>人の<wbr>ケース</p>
@@ -300,7 +301,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
     <p class="lead">上限は<wbr>年収と<wbr>家族構成で<wbr>決まる。<wbr>選ぶと、<wbr>ざっくり計算します。</p>
     <div class="card">
       <div class="controls">
-        <div><label for="f-income">年収<wbr>（額面）</label><div class="unit"><input id="f-income" type="number" inputmode="numeric" min="100" max="5000" step="10" value="500"><span>万円</span></div></div>
+        <div><label for="f-income">年収<wbr>（額面）</label><div class="unit"><input id="f-income" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" max="5000" value="500" autocomplete="off"><span>万円</span></div></div>
         <div><label for="f-spouse">配偶者を<wbr>扶養</label>
           <select id="f-spouse">
             <option value="0" selected>していない</option>
@@ -309,7 +310,7 @@ h2{white-space:nowrap;font-size:clamp(17px,5.4vw,22px)}
         </div>
         <div><label for="f-hs"><span class="nw">16</span>〜<span class="nw">18歳</span>の<wbr>子ども</label><select id="f-hs"></select></div>
         <div><label for="f-univ"><span class="nw">19</span>〜<span class="nw">22歳</span>の<wbr>子ども</label><select id="f-univ"></select></div>
-        <div class="full" style="grid-column:1/-1"><label for="f-ideco">iDeCoの<wbr>掛金<wbr>（月額・していなければ<span class="nw">0</span>）</label><div class="unit"><input id="f-ideco" type="number" inputmode="numeric" min="0" max="75000" step="1000" value="0"><span>円／月</span></div></div>
+        <div class="full" style="grid-column:1/-1"><label for="f-ideco">iDeCoの<wbr>掛金<wbr>（月額・最大<span class="nw">7.5万円</span>）</label><div class="unit"><input id="f-ideco" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" max="75000" value="0" autocomplete="off"><span>円／月</span></div></div>
       </div>
       <p class="kidnote">👶 中学生以下<wbr>（<span class="nw">15歳</span>以下）の<wbr>子どもは上限に<wbr>関係ありません。<wbr>高校生・<wbr>大学生くらいの<wbr>年齢の<wbr>子どもを<wbr>扶養していると、<wbr>上限が<wbr>少し<wbr>下がります。</p>
       <div class="capbox" aria-live="polite">
@@ -423,9 +424,19 @@ const fIncome=document.getElementById("f-income"), fSpouse=document.getElementBy
       fHs=document.getElementById("f-hs"), fUniv=document.getElementById("f-univ"), fIdeco=document.getElementById("f-ideco");
 const kids=[[0,"いない"],[1,"1人"],[2,"2人"],[3,"3人"]];
 fill(fHs, kids, 0); fill(fUniv, kids, 0);
+const num = el => { const v = el.value === "" ? el.placeholder : el.value; return Math.min(+el.getAttribute("max"), Math.max(0, +v || 0)); };
+// 入力上限を超えたら上限に戻す／タップしたら空にして打ち直せるように
+[fIncome, fIdeco].forEach(el => {
+  el.addEventListener("input", () => {
+    el.value = el.value.replace(/[^0-9]/g, "");
+    if (el.value !== "" && +el.value > +el.getAttribute("max")) el.value = el.getAttribute("max");
+  });
+  el.addEventListener("focus", () => { if (el.value !== "") { el.placeholder = el.value; el.value = ""; } });
+  el.addEventListener("blur", () => { if (el.value === "") el.value = el.placeholder; });
+});
 function calc(){
-  const inc = Math.min(5000, Math.max(0, +fIncome.value||0))*1e4;
-  const ide = Math.min(75000, Math.max(0, +fIdeco.value||0));
+  const inc = num(fIncome)*1e4;
+  const ide = num(fIdeco);
   const cap = furusatoCap(inc, +fSpouse.value, +fHs.value, +fUniv.value, ide);
   const c = Math.floor(cap/1000)*1000;
   document.getElementById("f-cap").textContent = c > 2000 ? "約"+man(c) : "0円";
