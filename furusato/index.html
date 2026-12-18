@@ -44,7 +44,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
 .nw{display:inline-block}
 a{color:var(--wine);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--wine);outline-offset:2px;border-radius:4px}
-.col{max-width:640px;margin:0 auto;padding:0 22px}
+.col{max-width:640px;margin:0 auto;padding:0 22px;overflow-x:clip}
 
 /* header */
 .bar{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 0 14px}
@@ -82,7 +82,7 @@ mark{background:linear-gradient(transparent 58%,var(--marker) 58%);color:inherit
 .anim .hand{clip-path:inset(-10px 100% -10px -10px)}
 .anim .hand.on{animation:write .9s .75s cubic-bezier(.4,0,.4,1) forwards}
 @keyframes write{to{clip-path:inset(-10px -10px -10px -10px)}}
-.anim .stamp{opacity:0;transform:rotate(-24deg) scale(1.9)}
+.anim .stamp{opacity:0;transform:rotate(-24deg) scale(1.5)}
 .anim .stamp.on{animation:stamp .42s .15s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes stamp{60%{opacity:.95}to{opacity:.9;transform:rotate(-10deg) scale(1)}}
 .hand{font-family:var(--hand);font-weight:600;color:var(--shu);line-height:1.5}
