@@ -185,6 +185,19 @@ footer a{color:var(--sub);margin-right:16px}
   .book td:first-child{font-size:13.5px}
   .rules li{grid-template-columns:1fr;gap:0}
 }
+/* ---- 今どの項目か（上に出る細い帯） ---- */
+section[id],[id]{scroll-margin-top:60px}
+.where{position:fixed;left:0;right:0;top:0;z-index:20;padding-top:env(safe-area-inset-top);
+  background:rgba(255,253,248,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);
+  transform:translateY(-105%);transition:transform .22s ease;pointer-events:none}
+.where.show{transform:none}
+.where .in{max-width:var(--colw,640px);margin:0 auto;padding:8px 22px;display:flex;align-items:center;gap:10px;min-height:44px}
+.where b{font-family:var(--round);font-weight:900;font-size:14px;color:#fff;background:var(--wine);border-radius:5px;padding:2px 9px 3px;line-height:1.4;white-space:nowrap}
+.where.ideco b{background:var(--ideco,#2F6B5E)}
+.where.plain b{display:none}
+.where span{font-size:13px;color:var(--ink);line-height:1.45;word-break:normal}
+.where.plain span{font-family:var(--round);font-weight:700;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){.where{transition:none}}
 #f-note,.answer{word-break:normal}
 /* ---- top page ---- */
 .hero h1{font-size:clamp(33px,10.5vw,58px)}
