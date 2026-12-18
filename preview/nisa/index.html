@@ -344,6 +344,12 @@ details.more .qa{margin-top:24px}
 .where .totoc{margin-left:auto;flex:none;font-family:var(--round);font-weight:700;font-size:13px;color:var(--wine);text-decoration:none;border:1.5px solid var(--wine);border-radius:999px;padding:3px 12px 4px;line-height:1.3;background:var(--paper)}
 .where span{min-width:0}
 @media (max-width:380px){.where span{font-size:12px}.where .totoc{padding:3px 9px 4px}}
+/* 目次の番号 */
+.ptoc ol{counter-reset:toc}
+.ptoc li{counter-increment:toc}
+.ptoc a{display:grid;grid-template-columns:2.1em 1fr;column-gap:8px}
+.ptoc a::before{content:counter(toc);grid-row:span 2;font-family:var(--round);font-weight:900;font-size:24px;line-height:1.2;color:var(--wine);text-align:center;padding-top:1px}
+.ptoc .t,.ptoc .g{grid-column:2}
 </style>
 <script>if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
