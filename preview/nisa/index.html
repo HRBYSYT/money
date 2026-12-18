@@ -36,7 +36,7 @@
   --hand:"Klee One","Hiragino Mincho ProN",serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
@@ -75,9 +75,17 @@ mark{background:linear-gradient(transparent 58%,var(--marker) 58%);color:inherit
 .book td.zero{color:var(--sub)}
 .circled{position:relative;display:inline-block;font-weight:700;color:var(--shu)}
 .circled svg{position:absolute;left:-14px;top:-11px;width:calc(100% + 28px);height:calc(100% + 22px);overflow:visible;pointer-events:none}
-.circled path{fill:none;stroke:var(--shu);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;animation:draw .9s .5s cubic-bezier(.6,0,.3,1) forwards}
+.circled path{fill:none;stroke:var(--shu);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:100}
+/* スクロールして見えたら動く（.anim は JS が付ける。動きを減らす設定・JSなしでは最初から表示） */
+.anim .circled path{stroke-dashoffset:100}
+.anim .circled.on path{animation:draw .8s .1s cubic-bezier(.6,0,.3,1) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.circled path{animation:none;stroke-dashoffset:0}}
+.anim .hand{clip-path:inset(-10px 100% -10px -10px)}
+.anim .hand.on{animation:write .9s .75s cubic-bezier(.4,0,.4,1) forwards}
+@keyframes write{to{clip-path:inset(-10px -10px -10px -10px)}}
+.anim .stamp{opacity:0;transform:rotate(-24deg) scale(1.9)}
+.anim .stamp.on{animation:stamp .42s .15s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes stamp{60%{opacity:.95}to{opacity:.9;transform:rotate(-10deg) scale(1)}}
 .hand{font-family:var(--hand);font-weight:600;color:var(--shu);line-height:1.5}
 .book .hand{display:flex;justify-content:flex-end;align-items:flex-start;gap:4px;font-size:17px;margin:10px 4px 0 0}
 .book .hand svg{width:34px;height:30px;flex:none;margin-top:-14px}
@@ -298,6 +306,7 @@ details.more .qa{margin-top:24px}
 @media (prefers-reduced-motion:reduce){details.more>summary{transition:none}details.more>summary:hover,details.more>summary:active{transform:none}}
 @media (max-width:400px){details.more>summary{grid-template-columns:1fr}details.more>summary::after{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
 </style>
+<script>if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
 <div class="col wide">
@@ -877,6 +886,13 @@ document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",(
 document.getElementById("amount").addEventListener("change",e=>{state.amount=+e.target.value;render();});
 let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,120);});
 render();
+</script>
+<script>
+(function(){if(!document.documentElement.classList.contains('anim'))return;
+// 手書きメモは clip-path で隠しているので、親要素が見えたかで判定する
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._anim||[e.target]).forEach(function(t){t.classList.add('on');});io.unobserve(e.target);}});},{threshold:0.5,rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.circled,.stamp').forEach(function(el){io.observe(el);});
+document.querySelectorAll('.hand').forEach(function(el){var t=el.parentElement;(t._anim=t._anim||[]).push(el);io.observe(t);});})();
 </script>
 </body>
 </html>
