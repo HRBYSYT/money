@@ -316,11 +316,15 @@ details.more[open]>summary::after{content:"− とじる";background:transparent
 details.more>summary:hover{transform:translateY(-1px);box-shadow:0 3px 0 #EEDDA6}
 details.more>summary:active{transform:translateY(1px);box-shadow:0 1px 0 #EEDDA6}
 details.more[open]>summary{border-radius:4px 10px 0 0;box-shadow:none}
-details.more .more-in{padding:18px 4px 20px;border-bottom:1px dashed var(--rule2)}
+details.more .more-in{padding:18px 16px 16px;background:#FFFCEE;border:1px solid #F1DFA2;border-top:0;border-left:5px solid #F2C94C;border-radius:0 0 10px 4px}
+details.more .more-in>*:last-child{margin-bottom:0}
+.more-close{display:flex;justify-content:center;margin:18px -16px -16px;padding:0;border:0;border-top:1px dashed #EAD9A0;width:calc(100% + 32px);background:#FFF6D8;border-radius:0 0 10px 0;cursor:pointer;font:inherit}
+.more-close span{font-family:var(--round);font-weight:700;font-size:14px;color:var(--wine);padding:11px 0 12px}
 details.more .more-in>table:first-child{margin-top:0}
 details.more .qa{margin-top:24px}
 @media (prefers-reduced-motion:reduce){details.more>summary{transition:none}details.more>summary:hover,details.more>summary:active{transform:none}}
 @media (max-width:400px){details.more>summary{grid-template-columns:1fr}details.more>summary::after{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+details.more>summary{scroll-margin-top:64px}
 </style>
 <script>if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
@@ -1003,6 +1007,8 @@ render();
 })();
 </script>
 <script>
+// 付せんの最後に「とじる」ボタン（押すと閉じて、付せんの頭に戻る）
+document.querySelectorAll('details.more .more-in').forEach(function(box){var d=box.parentElement;var b=document.createElement('button');b.type='button';b.className='more-close';b.innerHTML='<span>− とじる</span>';b.addEventListener('click',function(){d.open=false;var s=d.querySelector('summary');if(s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'});s.focus({preventScroll:true});});box.appendChild(b);});
 (function(){if(!document.documentElement.classList.contains('anim'))return;
 // 手書きメモは clip-path で隠しているので、親要素が見えたかで判定する
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._anim||[e.target]).forEach(function(t){t.classList.add('on');});io.unobserve(e.target);}});},{threshold:0.5,rootMargin:'0px 0px -12% 0px'});

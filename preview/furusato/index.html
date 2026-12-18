@@ -474,6 +474,8 @@ calc();
 })();
 </script>
 <script>
+// 付せんの最後に「とじる」ボタン（押すと閉じて、付せんの頭に戻る）
+document.querySelectorAll('details.more .more-in').forEach(function(box){var d=box.parentElement;var b=document.createElement('button');b.type='button';b.className='more-close';b.innerHTML='<span>− とじる</span>';b.addEventListener('click',function(){d.open=false;var s=d.querySelector('summary');if(s.getBoundingClientRect().top<0)s.scrollIntoView({block:'start'});s.focus({preventScroll:true});});box.appendChild(b);});
 (function(){if(!document.documentElement.classList.contains('anim'))return;
 // 手書きメモは clip-path で隠しているので、親要素が見えたかで判定する
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){(e.target._anim||[e.target]).forEach(function(t){t.classList.add('on');});io.unobserve(e.target);}});},{threshold:0.5,rootMargin:'0px 0px -12% 0px'});
