@@ -199,11 +199,39 @@ section[id],[id]{scroll-margin-top:60px}
 .where.plain span{font-family:var(--round);font-weight:700;font-size:14.5px}
 @media (prefers-reduced-motion:reduce){.where{transition:none}}
 #f-note,.answer{word-break:normal}
+/* ---- 目次（まとめを兼ねる） ---- */
+.ptoc{margin-top:40px}
+.ptoc .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px;font-size:12.5px;color:var(--sub)}
+.ptoc .cap b{font-family:var(--round);font-size:17px;color:var(--ink);white-space:nowrap}
+.ptoc ol{list-style:none;margin:0;padding:0}
+.ptoc li{border-bottom:1px solid var(--rule)}
+.ptoc a{display:block;padding:13px 0 12px;text-decoration:none;color:var(--ink)}
+.ptoc .t{display:flex;align-items:baseline;gap:10px}
+.ptoc .t b{font-family:var(--round);font-weight:700;font-size:17px;line-height:1.5}
+.ptoc .t b.c-nisa{color:var(--wine)}
+.ptoc .t b.c-ideco{color:var(--ideco)}
+.ptoc .t::after{content:"";flex:1;order:2;min-width:14px;border-bottom:2px dotted var(--rule2);transform:translateY(-5px)}
+.ptoc .t em{order:3;font-style:normal;font-family:var(--round);font-weight:700;font-size:13.5px;color:var(--sub);white-space:nowrap}
+.ptoc .g{display:block;font-size:14px;color:var(--ink);line-height:1.7;margin-top:2px}
+.ptoc a:hover b,.ptoc a:focus-visible b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ptoc .hint{font-size:13px;color:var(--sub);margin:12px 0 0}
+.gist{font-family:var(--round);font-weight:700;font-size:17.5px;line-height:1.65;color:var(--wine);margin:-4px 0 16px;padding-left:14px;border-left:3px solid var(--marker)}
+#ideco .gist{color:var(--ideco)}
+.where{pointer-events:auto}
+.where .totoc{margin-left:auto;flex:none;font-family:var(--round);font-weight:700;font-size:13px;color:var(--wine);text-decoration:none;border:1.5px solid var(--wine);border-radius:999px;padding:3px 12px 4px;line-height:1.3;background:var(--paper)}
+.where span{min-width:0}
+@media (max-width:380px){.where span{font-size:12px}.where .totoc{padding:3px 9px 4px}}
+/* 目次の番号 */
+.ptoc ol{counter-reset:toc}
+.ptoc li{counter-increment:toc}
+.ptoc a{display:grid;grid-template-columns:2.1em 1fr;column-gap:8px}
+.ptoc a::before{content:counter(toc);grid-row:span 2;font-family:var(--round);font-weight:900;font-size:24px;line-height:1.2;color:var(--wine);text-align:center;padding-top:1px}
+.ptoc .t,.ptoc .g{grid-column:2}
 </style>
 <script>if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 </head>
 <body>
-<div class="where" id="where" aria-hidden="true"><div class="in"><b id="where-b"></b><span id="where-t"></span></div></div>
+<div class="where" id="where"><div class="in"><b id="where-b" aria-hidden="true"></b><span id="where-t" aria-hidden="true"></span><a class="totoc" href="#toc">もくじ</a></div></div>
 <div class="col">
 <header class="bar">
   <a class="logo" href="/"><img src="/favicon.svg" alt="" width="26" height="26">お金の<wbr>超入門</a>
@@ -229,10 +257,24 @@ section[id],[id]{scroll-margin-top:60px}
       <p class="hand"><span><span class="nw">1年</span>で<wbr>かかるのは<br>これだけ！</span><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 27 C 14 26, 25 20, 28 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 9 L28 3 L31 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       <p class="foot">単位は<wbr>円。<wbr>戻る<wbr>分は、<wbr>翌年の<wbr>所得税と<wbr>住民税から<wbr>引かれる。</p>
     </div>
+
+    <nav class="ptoc" id="toc" aria-label="もくじ">
+      <div class="cap"><b>もくじ</b><span>ここだけ<wbr>読めば、<wbr>だいたい<wbr>わかる</span></div>
+      <ol>
+        <li><a href="#what"><span class="t"><b>ふるさと<wbr>納税って？</b><em><span class="nw">20</span>秒</em></span><span class="g">好きな<wbr>地域に<wbr>寄付すると、<wbr>お礼の<wbr>品が<wbr>届いて、<wbr>翌年の<wbr>税金が<wbr>安くなる</span></a></li>
+        <li><a href="#cost"><span class="t"><b><span class="nw">2,000円</span>は、<span class="nw">1年</span>に<span class="nw">1</span>回だけ</b><em><span class="nw">30</span>秒</em></span><span class="g">何件寄付しても、<wbr>自分で<wbr>払うのは<span class="nw">1年</span>で<span class="nw">2,000円</span>だけ</span></a></li>
+        <li><a href="#calc"><span class="t"><b>いくらまで<wbr>寄付できる？</b><em><span class="nw">1</span>分</em></span><span class="g">上限は<wbr>年収と<wbr>家族構成で<wbr>決まる。<wbr>超えた<wbr>分は<wbr>戻らない</span></a></li>
+        <li><a href="#how"><span class="t"><b>寄付したら、<wbr>申請を<wbr>出す</b><em><span class="nw">30</span>秒</em></span><span class="g">確定申告しない<wbr>会社員は<wbr>ワンストップ特例。<wbr>申請を<wbr>忘れると<wbr>ただの<wbr>寄付</span></a></li>
+        <li><a href="#care"><span class="t"><b>寄付する<wbr>前の<wbr>チェック</b><em><span class="nw">20</span>秒</em></span><span class="g"><span class="nw">12月</span><span class="nw">31日</span>までに<wbr>支払う。<wbr>上限を<wbr>超えない</span></a></li>
+        <li><a href="#start"><span class="t"><b>始め方</b><em><span class="nw">20</span>秒</em></span><span class="g">上限を<wbr>調べて、<wbr>サイトで<wbr>寄付して、<wbr>申請を<wbr>出す</span></a></li>
+      </ol>
+      <p class="hint">気に<wbr>なる<wbr>ところだけタップして<wbr>読めば<wbr>OK。<wbr>上の<wbr>帯の<wbr>「もくじ」で<wbr>いつでも<wbr>ここに<wbr>戻れます。</p>
+    </nav>
   </div>
 
   <section id="what">
     <h2>ふるさと<wbr>納税って？</h2>
+    <p class="gist">好きな<wbr>地域に<wbr>寄付すると、<wbr>お礼の<wbr>品が<wbr>届いて、<wbr>翌年の<wbr>税金が<wbr>安くなる</p>
     <p>住んでいない<wbr>地域にも<wbr>「寄付」<wbr>できる<wbr>制度。<wbr>寄付した<wbr>お金は、<strong>翌年の<wbr>税金から<wbr>引いて<wbr>もらえる</strong>。</p>
     <ol class="flow">
       <li><b>好きな<wbr>地域に<wbr>寄付する</b><span>専用サイトで<wbr>選んで、<wbr>ネットで<wbr>支払うだけ。</span></li>
@@ -244,6 +286,7 @@ section[id],[id]{scroll-margin-top:60px}
 
   <section id="cost">
     <h2><span class="nw">2,000円</span>は、<span class="nw">1年</span>に<span class="nw">1</span>回だけ</h2>
+    <p class="gist">何件寄付しても、<wbr>自分で<wbr>払うのは<span class="nw">1年</span>で<span class="nw">2,000円</span>だけ</p>
     <p><span class="nw">2,000円</span>は<strong>ちゃんと<wbr>自分で<wbr>負担する</strong>。<br>でも<wbr>かかるのは<strong>その<wbr>年の<wbr>最初の<span class="nw">2,000円</span>だけ</strong>。<br><span class="nw">2件</span>目からは、<wbr>上限までなら<wbr>全額<wbr>戻ってくる。</p>
     <ul class="rules">
       <li><em><span class="nw">1件</span>ごと？</em><span>ちがう。<span class="nw">1件</span>でも<span class="nw">10件</span>でも、<span class="nw">1年</span>で<span class="nw">2,000円。</span></span></li>
@@ -254,6 +297,7 @@ section[id],[id]{scroll-margin-top:60px}
 
   <section id="calc">
     <h2>いくらまで<wbr>寄付できる？</h2>
+    <p class="gist">上限は<wbr>年収と<wbr>家族構成で<wbr>決まる。<wbr>超えた<wbr>分は<wbr>戻らない</p>
     <p>上限は<wbr>年収と<wbr>家族構成で<wbr>決まる。<wbr>入れると、<wbr>ざっくり計算します。</p>
     <div class="memo">
       <div class="fields">
@@ -288,6 +332,7 @@ section[id],[id]{scroll-margin-top:60px}
 
   <section id="how">
     <h2>寄付したら、<wbr>申請を<wbr>出す</h2>
+    <p class="gist">確定申告しない<wbr>会社員は<wbr>ワンストップ特例。<wbr>申請を<wbr>忘れると<wbr>ただの<wbr>寄付</p>
     <p>「税金を<wbr>安くして」と<wbr>申請しないと、<wbr>ただの<wbr>寄付に<wbr>なる。<wbr>方法は<span class="nw">2</span>通り。<wbr>確定申告を<wbr>しない<wbr>会社員は、<wbr>かんたんな<wbr>方で<wbr>OK。</p>
     <div class="ways">
       <div class="way">
@@ -315,6 +360,7 @@ section[id],[id]{scroll-margin-top:60px}
 
   <section id="care">
     <h2>寄付する<wbr>前の<wbr>チェック</h2>
+    <p class="gist"><span class="nw">12月</span><span class="nw">31日</span>までに<wbr>支払う。<wbr>上限を<wbr>超えない</p>
     <ul class="check">
       <li><b><span class="nw">12月</span><span class="nw">31日</span>までに<wbr>支払う</b><span>年末は<wbr>サイトが<wbr>混むので<wbr>早めに。</span></li>
       <li><b>上限を<wbr>超えない</b><span>超えた<wbr>分は<wbr>ただの<wbr>寄付に<wbr>なる。</span></li>
@@ -326,6 +372,7 @@ section[id],[id]{scroll-margin-top:60px}
 
   <section id="start">
     <h2>始め方</h2>
+    <p class="gist">上限を<wbr>調べて、<wbr>サイトで<wbr>寄付して、<wbr>申請を<wbr>出す</p>
     <ol class="steps">
       <li><b>上限を<wbr>調べる</b><span>上の<wbr>計算か、<wbr>ふるさと<wbr>納税サイトの<wbr>シミュレーションで。</span></li>
       <li><b>ふるさと<wbr>納税サイトで<wbr>選んで<wbr>寄付する</b><span>さと<wbr>ふる<wbr>・楽天ふるさと<wbr>納税・ふるなびなど。<wbr>ネット通販と<wbr>同じ<wbr>感覚。</span></li>
